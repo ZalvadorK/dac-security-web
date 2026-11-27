@@ -1,0 +1,104 @@
+---
+import Icono from './Icono.astro';
+import { veloEnlaceMensaje, veloMenu, veloEmpresa, type VeloClaveMenu } from '../data/sitio';
+
+interface Props {
+  activo?: VeloClaveMenu | '';
+}
+const { activo = '' } = Astro.props;
+---
+
+<header class="border-b border-[#16294f] bg-noche text-white">
+  <!-- Computadora: logotipo, menú, teléfono y WhatsApp -->
+  <div class="pad-x mx-auto hidden h-24 max-w-[1280px] items-center gap-10 lg:flex">
+    <a href="/" class="flex items-center" aria-label="DAC Security, ir al inicio">
+      <img src="/img/logo-dac.png" alt="DAC Security Corporation" width="74" height="52" class="block h-[52px] w-auto" />
+    </a>
+    <nav aria-label="Principal" class="flex grow gap-6">
+      {
+        veloMenu.map((item) => (
+          <a
+            href={item.href}
+            aria-current={item.id === activo ? 'page' : undefined}
+            class:list={[
+              'flex min-h-11 items-center border-b-2 text-[15px] font-medium text-white no-underline',
+              item.id === activo ? 'border-azul-vivo' : 'border-transparent hover:border-trazo-noche',
+            ]}
+          >
+            {item.etiqueta}
+          </a>
+        ))
+      }
+    </nav>
+    <a href={veloEmpresa.telefono.href} class="flex min-h-11 items-center gap-2 text-[15px] font-medium text-white no-underline hover:underline">
+      <Icono nombre="telefono" color="#9FB4E0" />
+      {veloEmpresa.telefono.texto}
+    </a>
+    <a href={veloEnlaceMensaje()} class="btn btn-wa min-h-12 px-[22px] text-[15px]" rel="noopener">
+      <Icono nombre="whatsapp" color="#052012" />
+      Escríbenos
+    </a>
+  </div>
+
+  <!-- Teléfono: logotipo y botón de menú -->
+  <div class="lg:hidden">
+    <div class="flex h-[72px] items-center justify-between px-5">
+      <a href="/" class="flex min-h-11 min-w-11 items-center" aria-label="DAC Security, ir al inicio">
+        <img src="/img/logo-dac.png" alt="DAC Security Corporation" width="60" height="42" class="block h-[42px] w-auto" />
+      </a>
+      <button
+        type="button"
+        id="boton-menu"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="menu-movil"
+        class="flex size-12 cursor-pointer items-center justify-center rounded-md border border-[#2b4170] bg-transparent text-white"
+      >
+        <span data-icono="abrir"><Icono nombre="menu" tam={22} color="#FFFFFF" /></span>
+        <span data-icono="cerrar" hidden><Icono nombre="cerrar" tam={22} color="#FFFFFF" /></span>
+      </button>
+    </div>
+    <nav id="menu-movil" aria-label="Principal" hidden class="border-t border-[#16294f] px-5 pb-5 pt-2">
+      <ul class="m-0 list-none p-0">
+        {
+          veloMenu.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={item.id === activo ? 'page' : undefined}
+                class:list={[
+                  'flex min-h-12 items-center border-b border-[#16294f] text-[17px] font-medium text-white no-underline',
+                  item.id === activo && 'text-azul-vivo',
+                ]}
+              >
+                {item.etiqueta}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  // Menú del teléfono. Sin cookies ni almacenamiento: solo muestra u oculta el panel.
+  const boton = document.getElementById('boton-menu');
+  const panel = document.getElementById('menu-movil');
+  if (boton && panel) {
+    const alternar = (abrir: boolean) => {
+      panel.hidden = !abrir;
+      boton.setAttribute('aria-expanded', String(abrir));
+      boton.setAttribute('aria-label', abrir ? 'Cerrar menú' : 'Abrir menú');
+      boton.querySelector<HTMLElement>('[data-icono="abrir"]')!.hidden = abrir;
+      boton.querySelector<HTMLElement>('[data-icono="cerrar"]')!.hidden = !abrir;
+    };
+    boton.addEventListener('click', () => alternar(panel.hidden));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !panel.hidden) {
+        alternar(false);
+        boton.focus();
+      }
+    });
+  }
+</script>

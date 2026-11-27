@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import Seccion from '../../components/Seccion.astro';
+import Migas from '../../components/Migas.astro';
+import BotonWhatsApp from '../../components/BotonWhatsApp.astro';
+import { veloArticulos, type VeloArticulo } from '../../lib/contenido';
+
+/* PANT-09 · Artículo. El formato acotado del panel se dibuja con elementos, nunca como HTML (C1). */
+export function getStaticPaths() {
+  return veloArticulos.map((articulo) => ({ params: { slug: articulo.slug }, props: { articulo } }));
+}
+interface Props {
+  articulo: VeloArticulo;
+}
+const { articulo: a } = Astro.props;
+---
+
+<Base titulo={a.titulo} descripcion={a.resumen.slice(0, 158)}>
+  <Seccion fondo="noche" espacio="md" claseInterna="flex flex-col gap-5">
+    <Migas ruta={[{ etiqueta: 'Inicio', href: '/' }, { etiqueta: 'Artículos', href: '/articulos' }, { etiqueta: a.titulo }]} />
+    <h1 class="titular-pagina m-0 max-w-[980px]">{a.titulo}</h1>
+    <p class="m-0 text-[15px] text-hielo-2">{a.autor}</p>
+  </Seccion>
+  <Seccion espacio="lg" claseInterna="flex max-w-[760px] flex-col gap-5 text-[18px] leading-[1.75] text-tinta-2">
+    {a.bloques.map((b) =>
+      b.tipo === 'parrafo' ? (
+        <p class="m-0">{b.tramos.map((t) => (t.enlace ? <a href={t.enlace} rel="noopener noreferrer" target="_blank">{t.texto}</a> : t.negrita ? <strong>{t.texto}</strong> : t.texto))}</p>
+      ) : (
+        <ul class="m-0 flex flex-col gap-2 pl-6">
+          {b.elementos.map((e) => <li>{e.map((t) => (t.enlace ? <a href={t.enlace} rel="noopener noreferrer" target="_blank">{t.texto}</a> : t.negrita ? <strong>{t.texto}</strong> : t.texto))}</li>)}
+        </ul>
+      ),
+    )}
+  </Seccion>
+  <Seccion fondo="papel" espacio="sm" bordeSuperior claseInterna="flex flex-wrap items-center justify-between gap-6">
+    <a href="/articulos" class="flex min-h-11 items-center text-base font-semibold text-azul">← Todos los artículos</a>
+    <BotonWhatsApp evento="clic-whatsapp-articulo" mensaje={`Hola, leí «${a.titulo}» y tengo una pregunta.`} />
+  </Seccion>
+</Base>

@@ -1,0 +1,269 @@
+{
+  "firestore": {
+    "rules": "plataforma/reglas/firestore.rules",
+    "indexes": "plataforma/reglas/firestore.indexes.json"
+  },
+  "storage": {
+    "rules": "plataforma/reglas/storage.rules"
+  },
+  "functions": [
+    {
+      "source": "apps/funciones",
+      "runtime": "nodejs22",
+      "predeploy": [
+        "npm --prefix \"$RESOURCE_DIR\" run construir"
+      ],
+      "ignore": [
+        "src",
+        "prueba",
+        ".prueba",
+        "herramientas",
+        "node_modules",
+        "construir.mjs",
+        "tsconfig.json",
+        "*.log",
+        ".env.local",
+        ".env.*.local"
+      ]
+    }
+  ],
+  "hosting": [
+    {
+      "target": "zime-faki-28",
+      "public": "apps/sitio/dist",
+      "cleanUrls": true,
+      "trailingSlash": false,
+      "ignore": [
+        "**/.*"
+      ],
+      "headers": [
+        {
+          "source": "**",
+          "headers": [
+            {
+              "key": "Strict-Transport-Security",
+              "value": "max-age=63072000; includeSubDomains"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
+            },
+            {
+              "key": "Cross-Origin-Opener-Policy",
+              "value": "same-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "DENY"
+            },
+            {
+              "key": "Content-Security-Policy",
+              "value": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloud.umami.is; frame-src https://www.google.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+            }
+          ]
+        },
+        {
+          "source": "**/*.@(js|css|woff2|webp|png|jpg|svg)",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=31536000, immutable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "target": "lina-sibu-64",
+      "public": "apps/panel/dist",
+      "cleanUrls": true,
+      "trailingSlash": false,
+      "ignore": [
+        "**/.*"
+      ],
+      "rewrites": [
+        {
+          "source": "/guza01/tazaVituFa30",
+          "function": {
+            "functionId": "tazaVituFa30",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "/guza01/bajaVigiDi64",
+          "function": {
+            "functionId": "bajaVigiDi64",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "/guza01/havuPusiNo56",
+          "function": {
+            "functionId": "havuPusiNo56",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "/guza01/lagiHokaHu93",
+          "function": {
+            "functionId": "lagiHokaHu93",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "/guza01/sakeLahaMe48",
+          "function": {
+            "functionId": "sakeLahaMe48",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "/guza01/puteRiluFe61",
+          "function": {
+            "functionId": "puteRiluFe61",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "/guza01/gukuLijuZe56",
+          "function": {
+            "functionId": "gukuLijuZe56",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "/guza01/fekaRisoLe32",
+          "function": {
+            "functionId": "fekaRisoLe32",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "/guza01/fodaGobeMa36",
+          "function": {
+            "functionId": "fodaGobeMa36",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "/guza01/rojiReseBo33",
+          "function": {
+            "functionId": "rojiReseBo33",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "/guza01/didiTaveBi67",
+          "function": {
+            "functionId": "didiTaveBi67",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "/guza01/zihiSaviTe79",
+          "function": {
+            "functionId": "zihiSaviTe79",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "/guza01/ritaBufiKo78",
+          "function": {
+            "functionId": "ritaBufiKo78",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "/guza01/tuziBepiKi82",
+          "function": {
+            "functionId": "tuziBepiKi82",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "**",
+          "destination": "/index.html"
+        }
+      ],
+      "headers": [
+        {
+          "source": "**",
+          "headers": [
+            {
+              "key": "Strict-Transport-Security",
+              "value": "max-age=63072000; includeSubDomains"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
+            },
+            {
+              "key": "Cross-Origin-Opener-Policy",
+              "value": "same-origin"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "DENY"
+            },
+            {
+              "key": "Content-Security-Policy",
+              "value": "default-src 'none'; script-src 'self' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firebaseappcheck.googleapis.com https://content-firebaseappcheck.googleapis.com https://www.google.com/recaptcha/; frame-src https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+            },
+            {
+              "key": "X-Robots-Tag",
+              "value": "noindex, nofollow"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-store"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "emulators": {
+    "singleProjectMode": true,
+    "auth": {
+      "host": "127.0.0.1",
+      "port": 9099
+    },
+    "functions": {
+      "host": "127.0.0.1",
+      "port": 5001
+    },
+    "firestore": {
+      "host": "127.0.0.1",
+      "port": 8080
+    },
+    "storage": {
+      "host": "127.0.0.1",
+      "port": 9199
+    },
+    "hosting": {
+      "host": "127.0.0.1",
+      "port": 5000
+    },
+    "ui": {
+      "enabled": true,
+      "host": "127.0.0.1",
+      "port": 4000
+    }
+  }
+}

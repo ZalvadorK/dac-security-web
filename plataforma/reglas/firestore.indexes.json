@@ -1,0 +1,17 @@
+{
+  "indexes": [],
+  "fieldOverrides": [
+    {
+      "collectionGroup": "lobaso02",
+      "fieldPath": "caduca",
+      "ttl": true,
+      "indexes": []
+    },
+    {
+      "collectionGroup": "zihise11",
+      "fieldPath": "caduca",
+      "ttl": true,
+      "indexes": []
+    }
+  ]
+}

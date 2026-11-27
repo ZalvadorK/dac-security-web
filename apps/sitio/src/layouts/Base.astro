@@ -1,0 +1,40 @@
+---
+import '../styles/global.css';
+import Encabezado from '../components/Encabezado.astro';
+import Pie from '../components/Pie.astro';
+import { veloEmpresa, type VeloClaveMenu } from '../data/sitio';
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+  activo?: VeloClaveMenu | '';
+}
+const { titulo, descripcion, activo = '' } = Astro.props;
+const tituloCompleto = `${titulo} · ${veloEmpresa.nombre}`;
+---
+
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descripcion} />
+    <meta name="theme-color" content="#04122E" />
+    {!veloEmpresa.indexar && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" type="image/png" href="/img/logo-dac.png" />
+  </head>
+  <body class="pb-[72px] lg:pb-0">
+    <a
+      href="#contenido"
+      class="absolute left-2 top-2 z-50 -translate-y-20 rounded-md bg-papel px-4 py-3 font-semibold text-marino focus:translate-y-0"
+    >
+      Saltar al contenido
+    </a>
+    <Encabezado activo={activo} />
+    <main id="contenido">
+      <slot />
+    </main>
+    <Pie />
+  </body>
+</html>

@@ -1,0 +1,21 @@
+---
+/**
+ * Marco neutro para las fotografías que el cliente todavía no entrega.
+ * P1 no usa imágenes de los fabricantes sin autorización: muestra la leyenda en su lugar.
+ */
+interface Props {
+  leyenda?: string;
+  tono?: 'noche' | 'arena' | 'arena-claro';
+  clase?: string;
+}
+const { leyenda, tono = 'arena', clase = '' } = Astro.props;
+const tonos = {
+  noche: 'bg-noche-2 text-hielo',
+  arena: 'bg-arena text-gris',
+  'arena-claro': 'bg-arena text-gris',
+};
+---
+
+<div class:list={['flex items-end p-3', tonos[tono], clase]} role="img" aria-label={leyenda ?? 'Fotografía por recibir'}>
+  {leyenda && <span class="text-[13px]">{leyenda}</span>}
+</div>

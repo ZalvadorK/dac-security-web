@@ -1,0 +1,31 @@
+---
+/**
+ * Fotografía de un producto, tomada del catálogo 2026 del cliente y regenerada por la puerta de
+ * archivos. Fondo claro uniforme y proporción reservada: la página no salta mientras carga, y si la
+ * imagen falta se ve el marco con su leyenda (estado de error del brief, nunca un ícono roto).
+ */
+interface Props {
+  foto: string | null;
+  alt: string;
+  clase?: string;
+  /** La primera foto visible de la página carga sin espera. */
+  prioritaria?: boolean;
+}
+const { foto, alt, clase = '', prioritaria = false } = Astro.props;
+---
+
+<div class:list={['flex items-center justify-center overflow-hidden bg-white', clase]}>
+  {
+    foto ? (
+      <img
+        src={foto}
+        alt={alt}
+        loading={prioritaria ? 'eager' : 'lazy'}
+        decoding="async"
+        class="block h-full max-h-full w-full max-w-full object-contain p-4"
+      />
+    ) : (
+      <span class="p-4 text-[13px] text-gris">Fotografía por recibir</span>
+    )
+  }
+</div>

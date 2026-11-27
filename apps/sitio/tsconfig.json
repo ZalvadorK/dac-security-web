@@ -1,0 +1,21 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "resolveJsonModule": true,
+    "paths": {
+      "@dac/dominio": [
+        "../../paquetes/dominio/src/index.ts"
+      ]
+    }
+  },
+  "include": [
+    ".astro/types.d.ts",
+    "**/*",
+    "../../paquetes/dominio/src/**/*.ts"
+  ],
+  "exclude": [
+    "dist",
+    "node_modules"
+  ]
+}

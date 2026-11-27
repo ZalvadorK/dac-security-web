@@ -1,0 +1,37 @@
+---
+import FotoProducto from './FotoProducto.astro';
+import { veloNormalizar, type VeloFicha } from '../lib/contenido';
+import { veloNombreNecesidad } from '../data/necesidades';
+
+/** Tarjeta del catálogo (PANT-04): foto, familia, nombre, clave y para quién es. Sin precio (CR-0003). */
+interface Props {
+  ficha: VeloFicha;
+  prioritaria?: boolean;
+  /** En el catálogo la tarjeta lleva los datos que usa el filtro del navegador. */
+  conFiltro?: boolean;
+}
+const { ficha: f, prioritaria = false, conFiltro = false } = Astro.props;
+---
+
+<li
+  class="flex"
+  data-producto={conFiltro ? '' : undefined}
+  data-familia={conFiltro ? f.familia : undefined}
+  data-necesidades={conFiltro ? f.necesidades.join(' ') : undefined}
+  data-indice={conFiltro ? f.indice : undefined}
+  data-nombre={conFiltro ? `${veloNormalizar(f.nombre)} ${veloNormalizar(f.clave)}` : undefined}
+>
+  <a
+    href={`/catalogo/${f.slug}`}
+    class="flex w-full flex-col border border-borde bg-papel text-tinta no-underline transition-colors hover:border-azul"
+  >
+    <FotoProducto foto={f.foto} alt={f.nombre} clase="h-[188px] border-b border-borde" prioritaria={prioritaria} />
+    <span class="flex grow flex-col gap-2 p-5">
+      <span class="etiqueta-chica text-gris">{f.familiaNombre}{f.marca ? ` · ${f.marca}` : ''}</span>
+      <span class="font-serif text-[21px] leading-[1.22]">{f.nombre}</span>
+      <span class="text-[13px] tabular-nums text-gris">Clave {f.clave}</span>
+      <span class="mt-auto pt-2 text-[13px] text-gris">Para: {f.necesidades.map(veloNombreNecesidad).join(', ')}</span>
+      <span class="text-[15px] font-semibold text-azul">Ver detalle →</span>
+    </span>
+  </a>
+</li>

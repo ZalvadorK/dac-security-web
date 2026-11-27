@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+/* Tipografías propias del sitio (D2-0006): se sirven desde el mismo dominio, sin pedir nada a terceros. */
+@import "@fontsource/newsreader/latin-400.css";
+@import "@fontsource/newsreader/latin-500.css";
+@import "@fontsource/newsreader/latin-600.css";
+@import "@fontsource/ibm-plex-sans/latin-400.css";
+@import "@fontsource/ibm-plex-sans/latin-500.css";
+@import "@fontsource/ibm-plex-sans/latin-600.css";
+
+/* Dirección visual «Centro de monitoreo». Paleta tomada del logotipo del cliente + neutros del equipo. */
+@theme {
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-noche: #04122e;
+  --color-noche-2: #0d2552;
+  --color-linea-noche: #1c3260;
+  --color-trazo-noche: #4c6aa8;
+  --color-marino: #002a76;
+  --color-azul: #0054cc;
+  --color-azul-vivo: #4c8dff;
+
+  --color-hielo: #9fb4e0;
+  --color-hielo-2: #c9d3ea;
+  --color-hielo-3: #dce3f2;
+
+  --color-fondo: #f7f6f3;
+  --color-papel: #ffffff;
+  --color-tinta: #12161f;
+  --color-tinta-2: #2a303c;
+  --color-gris: #4a5160;
+  --color-borde: #e3ded4;
+  --color-arena: #e9e5dd;
+  --color-arena-2: #efebe4;
+  --color-trazo: #8c8678;
+  --color-etiqueta: #e6ecf8;
+  --color-mapa: #dfe5ef;
+
+  --color-wa: #25d366;
+  --color-wa-texto: #052012;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    color: var(--color-tinta);
+    background: var(--color-fondo);
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Enlaces de texto corrido */
+  main a:not([class]) { color: var(--color-azul); }
+  main a:not([class]):hover { color: var(--color-marino); }
+  :focus-visible {
+    outline: 3px solid var(--color-azul-vivo);
+    outline-offset: 2px;
+  }
+}
+
+/* ---------- Utilidades del sistema visual ---------- */
+@utility pad-x { padding-inline: clamp(20px, 5.5vw, 80px); }
+@utility pad-y-xl { padding-block: clamp(56px, 8vw, 112px); }
+@utility pad-y-lg { padding-block: clamp(48px, 7vw, 96px); }
+@utility pad-y-md { padding-block: clamp(40px, 6vw, 88px); }
+@utility pad-y-sm { padding-block: clamp(48px, 6vw, 80px); }
+
+@utility titular-pagina {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(40px, 5vw, 68px);
+  line-height: 1.05;
+}
+@utility titular-seccion {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(32px, 3.6vw, 48px);
+  line-height: 1.1;
+}
+@utility etiqueta {
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+@utility etiqueta-chica {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* Botones. Todo elemento táctil mide al menos 44 px (RNF-01). */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding-inline: 24px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+}
+@utility btn-wa {
+  background: var(--color-wa);
+  color: var(--color-wa-texto);
+  &:hover { background: #3ee07f; }
+}
+@utility btn-borde-claro {
+  color: #ffffff;
+  border: 1.5px solid var(--color-trazo-noche);
+  &:hover { background: rgb(255 255 255 / 0.08); }
+}
+@utility btn-borde {
+  color: var(--color-marino);
+  border: 1.5px solid var(--color-marino);
+  background: transparent;
+  &:hover { background: var(--color-marino); color: #ffffff; }
+}
+@utility btn-solido {
+  background: var(--color-marino);
+  color: #ffffff;
+  &:hover { background: var(--color-azul); }
+}

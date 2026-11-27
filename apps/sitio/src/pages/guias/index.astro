@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import Seccion from '../../components/Seccion.astro';
+import Migas from '../../components/Migas.astro';
+import { veloGuias } from '../../data/guias';
+
+/* PANT-13 · Guías por tipo de inmueble (CR-0001). Seis guías fijas: el estado vacío no aplica. */
+---
+
+<Base
+  titulo="Guías de seguridad por tipo de inmueble"
+  descripcion="Qué revisar y qué sistema conviene para casas, negocios, empresas, instituciones de gobierno, escuelas y condominios."
+  activo="guias"
+>
+  <Seccion fondo="noche" espacio="md" claseInterna="flex flex-col gap-5">
+    <Migas ruta={[{ etiqueta: 'Inicio', href: '/' }, { etiqueta: 'Guías' }]} />
+    <h1 class="titular-pagina m-0">Guías de seguridad</h1>
+    <p class="m-0 max-w-[760px] text-[clamp(17px,1.5vw,20px)] leading-relaxed text-hielo-2">
+      Cada inmueble tiene riesgos distintos. Elija el suyo: le explicamos qué conviene revisar, qué sistema recomendamos y
+      qué tener a la mano para cotizar.
+    </p>
+  </Seccion>
+  <Seccion espacio="lg" claseInterna="flex flex-col gap-10">
+    <ul class="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-4 p-0">
+      {veloGuias.map((g) => (
+        <li class="flex">
+          <a href={`/guias/${g.id}`} class="flex min-h-[200px] w-full flex-col gap-3 border border-borde bg-papel p-7 text-tinta no-underline transition-colors hover:border-azul">
+            <span class="font-serif text-[27px] leading-[1.15]">{g.titulo}</span>
+            <span class="grow text-[15px] leading-relaxed text-gris">{g.bajada}</span>
+            <span class="text-[15px] font-semibold text-azul">Leer la guía →</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <div class="flex flex-wrap items-center justify-between gap-6 border-t border-borde pt-8">
+      <p class="m-0 max-w-[620px] text-[17px] leading-relaxed text-tinta-2">¿Prefiere una recomendación directa? Responda cuatro preguntas y le mostramos el sistema que le conviene.</p>
+      <a href="/que-necesito" class="btn btn-solido">¿Qué sistema necesito?</a>
+    </div>
+  </Seccion>
+</Base>

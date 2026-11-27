@@ -1,0 +1,71 @@
+---
+import Base from '../../layouts/Base.astro';
+import Seccion from '../../components/Seccion.astro';
+import Migas from '../../components/Migas.astro';
+import BotonWhatsApp from '../../components/BotonWhatsApp.astro';
+import FotoProducto from '../../components/FotoProducto.astro';
+import { veloNombreNecesidad } from '../../data/necesidades';
+import { veloNombreServicio, veloPaquetes } from '../../lib/contenido';
+
+/*
+ * PANT-06 · Paquetes prediseñados (RF-12). Estados: con datos · vacío (mensaje y WhatsApp) · cargando
+ * (no aplica: HTML estático; las fotos reservan su espacio) · error (foto que no carga: marco con
+ * leyenda) · parcial (paquete sin fotos: se ve sin mosaico) · sin permiso (no aplica).
+ */
+---
+
+<Base
+  titulo="Paquetes de seguridad"
+  descripcion="Soluciones armadas con equipos del catálogo para casas, comercios, escuelas, industria y flotillas. Diseño, instalación y mantenimiento incluidos en la cotización."
+  activo="paquetes"
+>
+  <Seccion fondo="noche" espacio="md" claseInterna="flex flex-col gap-5">
+    <Migas ruta={[{ etiqueta: 'Inicio', href: '/' }, { etiqueta: 'Paquetes' }]} />
+    <h1 class="titular-pagina m-0">Paquetes de seguridad</h1>
+    <p class="m-0 max-w-[760px] text-[clamp(17px,1.5vw,20px)] leading-relaxed text-hielo-2">
+      Combinaciones de equipos del catálogo para los casos más comunes. Son un punto de partida: en la visita ajustamos
+      la cantidad de equipos a su inmueble.
+    </p>
+  </Seccion>
+
+  <Seccion espacio="lg" claseInterna="flex flex-col gap-8">
+    {
+      veloPaquetes.length === 0 ? (
+        <div class="flex flex-col gap-4 border border-borde bg-papel p-8" role="status">
+          <h2 class="m-0 font-serif text-[26px] font-medium">Pronto publicaremos nuestros paquetes</h2>
+          <p class="m-0 text-base text-gris">Mientras tanto, cuéntenos qué necesita proteger y le proponemos un sistema.</p>
+          <div><BotonWhatsApp evento="clic-whatsapp-paquetes-vacio" mensaje="Hola, quiero que me propongan un sistema de seguridad." /></div>
+        </div>
+      ) : (
+        <ul class="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(320px,1fr))] gap-5 p-0">
+          {veloPaquetes.map((q) => (
+            <li class="flex">
+              <a href={`/paquetes/${q.slug}`} class="flex w-full flex-col border border-borde bg-papel text-tinta no-underline transition-colors hover:border-azul">
+                <div class="grid h-[150px] grid-cols-3 gap-px border-b border-borde bg-borde">
+                  {q.fichas.slice(0, 3).map((f) => <FotoProducto foto={f.foto} alt={f.nombre} clase="h-full" />)}
+                </div>
+                <span class="flex grow flex-col gap-2.5 p-6">
+                  <span class="etiqueta-chica text-gris">{q.fichas.length} productos · {q.necesidades.slice(0, 3).map(veloNombreNecesidad).join(', ')}</span>
+                  <span class="font-serif text-[24px] leading-[1.18]">{q.nombre}</span>
+                  <span class="text-[15px] leading-relaxed text-gris">{q.descripcion[0]}</span>
+                  <span class="mt-auto pt-2 text-[13px] text-gris">Incluye: {q.servicios.map(veloNombreServicio).join(', ').toLowerCase()}</span>
+                  <span class="text-[15px] font-semibold text-azul">Ver paquete →</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </Seccion>
+
+  <Seccion fondo="papel" espacio="sm" bordeSuperior claseInterna="flex flex-wrap items-center justify-between gap-6">
+    <h2 class="m-0 min-w-0 basis-[420px] flex-1 font-serif text-[clamp(26px,3vw,38px)] font-medium leading-[1.15]">
+      ¿Ningún paquete se parece a su caso?
+    </h2>
+    <div class="flex flex-wrap gap-3">
+      <a href="/que-necesito" class="btn btn-solido">Responder 4 preguntas</a>
+      <BotonWhatsApp evento="clic-whatsapp-paquetes" mensaje="Hola, quiero que me ayuden a armar un sistema de seguridad a mi medida." />
+    </div>
+  </Seccion>
+</Base>

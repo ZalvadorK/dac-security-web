@@ -1,0 +1,178 @@
+[
+  {
+    "id": "b1KqyYf2HAXBUVl3PhQK",
+    "nombre": "Acceso peatonal y asistencia para oficinas",
+    "descripcion": "Control del paso de personas y registro de asistencia: torniquete biométrico, barrera de cortesía con lectores biométricos y terminal de huella digital para la asistencia del personal.\nSe configura según el número de accesos y de personas.",
+    "fichas": [
+      "KOkNlu0zyjnXtCPK1RvS",
+      "pxOkkzKeLO04rgsxD2Ya",
+      "OeOp98xBoEP4KdLjraoa"
+    ],
+    "servicios": [
+      "diseno",
+      "instalacion",
+      "mantenimiento"
+    ]
+  },
+  {
+    "id": "PqxxeBzkLorkhBi7bTfi",
+    "nombre": "Acceso vehicular con barrera y videovigilancia",
+    "descripcion": "Para estacionamientos, condominios y accesos de empresa: barrera vehicular de brazo recto con control programable y luces LED, y cámara MOBOTIX M16 para exterior que registra cada entrada y salida.\nLa ubicación de la barrera y de la cámara se define en la visita.",
+    "fichas": [
+      "229Dajzc44lMUNGqt6k8",
+      "Z6MNhtpZWQ4SKrW9TQcY"
+    ],
+    "servicios": [
+      "diseno",
+      "instalacion",
+      "mantenimiento"
+    ]
+  },
+  {
+    "id": "ryt05H97FgFnBIbZlyLx",
+    "nombre": "Alarma para casa",
+    "descripcion": "Sistema de alarma contra robo e intrusión para una casa: panel con comunicador WiFi, teclado con pantalla, comunicador para controlar la alarma desde la aplicación, sensores de movimiento y de apertura de puertas y ventanas, y sirenas exterior e interior. Si alguien entra, la sirena suena y el aviso llega a la central de monitoreo y a su teléfono.\nLa cantidad de sensores se define en la visita, según las puertas, ventanas y espacios de su casa.",
+    "fichas": [
+      "LdCkttxRkmSVvyaxLpxv",
+      "5gQhP45AJPEzpOgj0NTR",
+      "fQ1QhwPHfDoNzYx3CSI7",
+      "Y5wMuU7NZx7jWVw0loOy",
+      "XT4Oh0LN47Ivh23t6b6R",
+      "HxUD4srZVqLlrVXH2C1f",
+      "R9WtWf2tJZrYeOhLEnpl"
+    ],
+    "servicios": [
+      "diseno",
+      "instalacion",
+      "mantenimiento"
+    ]
+  },
+  {
+    "id": "rOekhKDauWv8TgiwoMmf",
+    "nombre": "Alarma para negocio con sensores de doble tecnología",
+    "descripcion": "Alarma para comercios y oficinas con sensores OPTEX FlipX Profesional de doble tecnología, que cubren áreas amplias como pisos de venta y bodegas, más panel con comunicador WiFi, teclado, comunicador para la aplicación, sensores de apertura y sirena.\nEl número de sensores y su ubicación se definen en la visita.",
+    "fichas": [
+      "LdCkttxRkmSVvyaxLpxv",
+      "5gQhP45AJPEzpOgj0NTR",
+      "fQ1QhwPHfDoNzYx3CSI7",
+      "4wBifHUDM11nwrsjSGfN",
+      "XT4Oh0LN47Ivh23t6b6R",
+      "HxUD4srZVqLlrVXH2C1f"
+    ],
+    "servicios": [
+      "diseno",
+      "instalacion",
+      "mantenimiento"
+    ]
+  },
+  {
+    "id": "fWsrxXRKDLPOOKbLBj6H",
+    "nombre": "Detección de incendio para escuela o negocio",
+    "descripcion": "Sistema de detección de incendio direccionable: panel, detectores de humo y temperatura, estación manual, sirena con estrobo, lámpara estroboscópica y extintor ABC multipropósito.\nLa cantidad de detectores depende de la superficie y de las áreas del inmueble.",
+    "fichas": [
+      "maMWxkmiTI3GdNOyaUtT",
+      "F0FrXPZALg1aSMw6uLls",
+      "TIf0Vkhh2QJe6EF5YLeG",
+      "CIMD5NcsiFRS9pwurG6m",
+      "o787sihYt59u2H46AvCj",
+      "8OBHpdT1SjWaxmX9tJOz"
+    ],
+    "servicios": [
+      "diseno",
+      "instalacion",
+      "mantenimiento"
+    ]
+  },
+  {
+    "id": "wPJeSiD6Kv25GWlogSXM",
+    "nombre": "Equipo para trabajo en alturas",
+    "descripcion": "Equipo de protección para trabajos en alturas: arnés Altitude de cuerpo completo con anillos D en espalda, cintura y pecho, línea de posicionamiento para superficie vertical, ensamble de cinta de posicionamiento y casco de seguridad.\nSe arma según el número de trabajadores y el tipo de trabajo.",
+    "fichas": [
+      "7KK36l1ptpE3GlNmwROb",
+      "t8qmyPckw1wq1WggqZFV",
+      "LEdxDbqh2XoDPJxVuIpT",
+      "q1siy9tXcxVA1sqjQfqW"
+    ],
+    "servicios": [
+      "diseno",
+      "instalacion",
+      "mantenimiento"
+    ]
+  },
+  {
+    "id": "ZlGsz4vhDd8uZXX6seiV",
+    "nombre": "Protección civil básica para negocio",
+    "descripcion": "Lo esencial para responder a un conato de incendio: extintor de polvo químico seco ABC, extintor de CO2 para equipos eléctricos y detector de monóxido de carbono.\nLa cantidad y ubicación de los extintores se definen según su local.",
+    "fichas": [
+      "8OBHpdT1SjWaxmX9tJOz",
+      "C3ertoHL0muUbWB7M5N4",
+      "nC1Sox5p6BBHNLO455xp"
+    ],
+    "servicios": [
+      "diseno",
+      "instalacion",
+      "mantenimiento"
+    ]
+  },
+  {
+    "id": "axnq8oiXJDUzE9mIPjgp",
+    "nombre": "Protección perimetral para industria",
+    "descripcion": "Detección de intrusos en el perímetro: sensor por fibra óptica de 8 zonas en la cerca, detector de largo alcance de 50 × 100 m con cámara de asistencia y cámara térmica MOBOTIX para verificar cada alarma.\nLas zonas y el número de equipos dependen del perímetro.",
+    "fichas": [
+      "5FCuG3Hpmh6xqLQhONpx",
+      "6M7qv9mAP9zZDJYZDvLW",
+      "MY4dKNpkwwO6izU3CerJ"
+    ],
+    "servicios": [
+      "diseno",
+      "instalacion",
+      "mantenimiento"
+    ]
+  },
+  {
+    "id": "Iy3VAC6Co5MoSSym0zUA",
+    "nombre": "Rastreo y video para flotilla",
+    "descripcion": "Video y rastreo para vehículos: grabador móvil, cámaras exterior e interior y módulo GPS integrado con Google Maps, con mapa de rutas realizadas y video en tiempo real con un plan de datos móvil.\nSe configura por vehículo y según el tamaño de su flotilla.",
+    "fichas": [
+      "CWsnWiVkW44U2lBiKRYL",
+      "08SCpWzjnhDTC0Xax59J",
+      "bxH3fxAyXUSg5E1UCQQp",
+      "ba3TtmAHSsoS0piC0QS3"
+    ],
+    "servicios": [
+      "diseno",
+      "instalacion",
+      "mantenimiento"
+    ]
+  },
+  {
+    "id": "BjvgVAsRx4t303hbdbXN",
+    "nombre": "Videovigilancia exterior con imagen térmica",
+    "descripcion": "Para naves, patios y perímetros: cámara MOBOTIX M16 para exterior, cámara térmica MOBOTIX que superpone la imagen térmica a la óptica para localizar puntos calientes y una cámara de red de dos espectros que también ayuda a detectar sobrecalentamiento en equipos.\nEl número de cámaras y sus lentes se definen al revisar el sitio.",
+    "fichas": [
+      "Z6MNhtpZWQ4SKrW9TQcY",
+      "MY4dKNpkwwO6izU3CerJ",
+      "sczMon7qDD8HKUitUKou"
+    ],
+    "servicios": [
+      "diseno",
+      "instalacion",
+      "mantenimiento"
+    ]
+  },
+  {
+    "id": "dxMsMulm4I9KdYHAUVnI",
+    "nombre": "Videovigilancia interior para comercio",
+    "descripcion": "Cámaras MOBOTIX para interiores: una panorámica de 180° para ver el local completo, una hemisférica de 360° para techo que registra mapas de calor del recorrido de los clientes y una domo para cajas o pasillos.\nLa combinación final depende del tamaño y la distribución de su local.",
+    "fichas": [
+      "ZJknPHTTvrNSj9mhlyJu",
+      "0s9KgZpYn266FWMgRqVN",
+      "NZlSPP2Pm81lh4fBGmD9"
+    ],
+    "servicios": [
+      "diseno",
+      "instalacion",
+      "mantenimiento"
+    ]
+  }
+]

@@ -1,0 +1,25 @@
+---
+import Icono from './Icono.astro';
+import { veloEnlaceMensaje } from '../data/sitio';
+
+/** Abre WhatsApp con el número del cliente y, si se indica, un mensaje prellenado. No envía nada. */
+interface Props {
+  texto?: string;
+  mensaje?: string;
+  conIcono?: boolean;
+  clase?: string;
+  /** Para medir clics en P3 sin cookies (Umami). */
+  evento?: string;
+}
+const { texto = 'Escríbenos por WhatsApp', mensaje, conIcono = false, clase = '', evento } = Astro.props;
+---
+
+<a
+  href={veloEnlaceMensaje(mensaje)}
+  class:list={['btn btn-wa', clase]}
+  data-evento={evento}
+  rel="noopener"
+>
+  {conIcono && <Icono nombre="whatsapp" tam={20} color="#052012" />}
+  {texto}
+</a>

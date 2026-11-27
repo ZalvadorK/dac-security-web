@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import Seccion from '../components/Seccion.astro';
+import BotonWhatsApp from '../components/BotonWhatsApp.astro';
+---
+
+<Base titulo="Página no encontrada" descripcion="La página que busca no existe o cambió de dirección.">
+  <Seccion fondo="noche" espacio="xl" claseInterna="flex flex-col items-start gap-6">
+    <p class="etiqueta m-0 text-hielo">Error 404</p>
+    <h1 class="titular-pagina m-0">No encontramos esta página</h1>
+    <p class="m-0 max-w-[560px] text-[18px] leading-relaxed text-hielo-2">
+      Puede que la dirección esté mal escrita o que la página ya no exista. Vuelva al inicio o escríbanos y le
+      ayudamos.
+    </p>
+    <div class="flex flex-wrap gap-3">
+      <a href="/" class="btn btn-solido">Ir al inicio</a>
+      <a href="/catalogo" class="btn btn-borde-claro">Ver el catálogo</a>
+      <BotonWhatsApp evento="clic-whatsapp-404" />
+    </div>
+  </Seccion>
+</Base>

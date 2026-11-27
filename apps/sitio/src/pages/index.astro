@@ -1,0 +1,223 @@
+---
+import Base from '../layouts/Base.astro';
+import Seccion from '../components/Seccion.astro';
+import MarcoFoto from '../components/MarcoFoto.astro';
+import BotonWhatsApp from '../components/BotonWhatsApp.astro';
+import { veloNecesidadesSitio } from '../data/necesidades';
+import { veloSolucionesDestacadas, veloServicios, veloSoluciones } from '../data/soluciones';
+import { veloEmpresa } from '../data/sitio';
+import FotoProducto from '../components/FotoProducto.astro';
+import { VELO_TOTAL_CATALOGO, veloPaquetes, veloPromociones, veloSucursalesPublicas } from '../lib/contenido';
+
+// Tres paquetes de muestra: uno para casa, uno para negocio y uno para industria o gobierno.
+const usados = new Set<string>();
+const destacados = ['hogar', 'comercio', 'empresa'].flatMap((n) => {
+  const q = veloPaquetes.find((x) => x.necesidades.includes(n) && !usados.has(x.id));
+  if (!q) return [];
+  usados.add(q.id);
+  return [q];
+});
+const promocion = veloPromociones[0];
+
+const cifras = [
+  { grande: 'Más de 10 años', chico: 'en el mercado de la seguridad' },
+  { grande: 'Monitoreo 24/7', chico: 'con central de monitoreo propia' },
+  { grande: `${VELO_TOTAL_CATALOGO} productos y paquetes`, chico: 'MOBOTIX, OPTEX, Simplex y más' },
+  { grande: 'Dos sucursales', chico: 'en Puebla y Tlaxcala' },
+];
+---
+
+<Base
+  titulo="Seguridad electrónica en Puebla y Tlaxcala"
+  descripcion="Diseñamos, instalamos y damos mantenimiento a sistemas de videovigilancia, control de acceso, alarmas y protección contra incendio para hogares, empresas e instituciones."
+>
+  <!-- Portada -->
+  <Seccion fondo="noche" espacio="ninguno" clase="pt-[clamp(48px,7vw,104px)] pb-[clamp(40px,5vw,72px)]" claseInterna="flex flex-col gap-[clamp(40px,5vw,72px)]">
+    <div class="flex flex-wrap items-stretch gap-12">
+      <div class="flex min-w-0 basis-[520px] flex-1 flex-col justify-center gap-6">
+        <p class="m-0 text-[13px] font-medium uppercase tracking-[0.16em] text-hielo">
+          Seguridad electrónica y protección civil · Puebla y Tlaxcala
+        </p>
+        <h1 class="m-0 font-serif text-[clamp(40px,5.4vw,74px)] font-medium leading-[1.04] tracking-[-0.01em]">
+          Seguridad electrónica para hogares, empresas e instituciones
+        </h1>
+        <p class="m-0 max-w-[560px] text-[clamp(17px,1.5vw,19px)] leading-relaxed text-hielo-2">
+          Diseñamos, instalamos y damos mantenimiento a sistemas de videovigilancia, control de acceso, alarmas y
+          protección contra incendio, con un equipo de ingenieros y técnicos especializados.
+        </p>
+        <div class="mt-2 flex flex-wrap gap-3">
+          <BotonWhatsApp evento="clic-whatsapp-inicio" />
+          <a href="/soluciones" class="btn btn-borde-claro">Ver soluciones</a>
+        </div>
+      </div>
+      <MarcoFoto tono="noche" leyenda="Fotografía por recibir · instalación real de DAC" clase="min-h-[360px] min-w-0 basis-[380px] flex-1 p-5" />
+    </div>
+
+    <ul class="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-px border border-linea-noche bg-linea-noche p-0">
+      {
+        cifras.map((c) => (
+          <li class="flex flex-col gap-1.5 bg-noche p-6">
+            <span class="font-serif text-[30px] leading-[1.1]">{c.grande}</span>
+            <span class="text-sm text-hielo-2">{c.chico}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </Seccion>
+
+  <!-- ¿Qué necesita proteger? -->
+  <Seccion claseInterna="flex flex-col gap-10">
+    <div class="flex max-w-[680px] flex-col gap-3">
+      <h2 class="titular-seccion m-0">¿Qué necesita proteger?</h2>
+      <p class="m-0 text-[17px] leading-relaxed text-gris">Elija su caso y le mostramos las soluciones que aplican.</p>
+    </div>
+    <ul class="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-4 p-0">
+      {
+        veloNecesidadesSitio.map((n) => (
+          <li class="flex">
+            <a
+              href={`/catalogo?necesidad=${n.id}`}
+              class="flex min-h-[180px] w-full flex-col gap-2.5 border border-borde bg-papel p-7 text-tinta no-underline transition-colors hover:border-azul"
+            >
+              <span class="font-serif text-[28px] leading-[1.15]">{n.nombre}</span>
+              <span class="grow text-[15px] leading-relaxed text-gris">{n.texto}</span>
+              <span class="text-[15px] font-semibold text-azul">Ver soluciones →</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </Seccion>
+
+  <!-- Soluciones destacadas -->
+  <Seccion fondo="papel" claseInterna="flex flex-wrap gap-14">
+    <div class="flex min-w-0 basis-[340px] flex-1 flex-col gap-4">
+      <p class="etiqueta m-0 text-azul">Soluciones</p>
+      <h2 class="titular-seccion m-0">Soluciones integrales de protección electrónica</h2>
+      <p class="m-0 text-[17px] leading-relaxed text-gris">
+        Asesoramos a cada cliente con profesionalismo y ética, para que su sistema cubra lo que necesita y sea una
+        inversión, no un gasto.
+      </p>
+      <a href="/soluciones" class="flex min-h-11 items-center text-base font-semibold text-azul">
+        Ver las {veloSoluciones.length} soluciones →
+      </a>
+    </div>
+    <ul class="m-0 grid min-w-0 basis-[560px] flex-[2] list-none grid-cols-[repeat(auto-fit,minmax(240px,1fr))] border-t border-borde p-0">
+      {
+        veloSolucionesDestacadas.map((s) => (
+          <li class="flex gap-4 border-b border-borde py-6 pr-6">
+            <span class="min-w-7 font-serif text-lg text-azul">{s.num}</span>
+            <div class="flex flex-col gap-1.5">
+              <span class="text-[17px] font-semibold">{s.nombre}</span>
+              <span class="text-sm leading-relaxed text-gris">{s.texto}</span>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </Seccion>
+
+  <!-- Promoción vigente (solo si existe; si vence antes de la reconstrucción diaria, se oculta en /promociones) -->
+  {
+    promocion && (
+      <Seccion fondo="papel" espacio="sm" claseInterna="flex flex-wrap items-center justify-between gap-6">
+        <div class="flex min-w-0 basis-[460px] flex-1 flex-col gap-2">
+          <p class="etiqueta m-0 text-azul">Promoción</p>
+          <h2 class="m-0 font-serif text-[clamp(26px,3vw,36px)] font-medium leading-[1.15]">{promocion.titulo}</h2>
+          <p class="m-0 text-[17px] leading-relaxed text-gris">{promocion.descripcion[0]}</p>
+        </div>
+        <a href="/promociones" class="btn btn-solido">Ver promociones</a>
+      </Seccion>
+    )
+  }
+
+  <!-- Paquetes -->
+  {
+    destacados.length > 0 && (
+      <Seccion claseInterna="flex flex-col gap-10">
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <div class="flex max-w-[680px] flex-col gap-3">
+            <h2 class="titular-seccion m-0">Paquetes listos para cotizar</h2>
+            <p class="m-0 text-[17px] leading-relaxed text-gris">Combinaciones de equipos para los casos más comunes. En la visita los ajustamos a su inmueble.</p>
+          </div>
+          <a href="/paquetes" class="flex min-h-11 items-center text-base font-semibold text-azul">Ver los {veloPaquetes.length} paquetes →</a>
+        </div>
+        <ul class="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-4 p-0">
+          {destacados.map((q) => (
+            <li class="flex">
+              <a href={`/paquetes/${q.slug}`} class="flex w-full flex-col border border-borde bg-papel text-tinta no-underline transition-colors hover:border-azul">
+                <div class="grid h-[140px] grid-cols-3 gap-px border-b border-borde bg-borde">
+                  {q.fichas.slice(0, 3).map((f) => <FotoProducto foto={f.foto} alt={f.nombre} clase="h-full" />)}
+                </div>
+                <span class="flex grow flex-col gap-2 p-6">
+                  <span class="font-serif text-[24px] leading-[1.18]">{q.nombre}</span>
+                  <span class="text-[15px] leading-relaxed text-gris">{q.fichas.length} productos · diseño, instalación y mantenimiento</span>
+                  <span class="mt-auto pt-2 text-[15px] font-semibold text-azul">Ver paquete →</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Seccion>
+    )
+  }
+
+  <!-- Asistente y guías (CR-0001) -->
+  <Seccion fondo="noche" espacio="md" claseInterna="flex flex-wrap items-center justify-between gap-8">
+    <div class="flex min-w-0 basis-[480px] flex-1 flex-col gap-3">
+      <p class="etiqueta m-0 text-hielo">¿No sabe por dónde empezar?</p>
+      <h2 class="m-0 font-serif text-[clamp(28px,3.2vw,42px)] font-medium leading-[1.12]">Responda cuatro preguntas y le decimos qué sistema le conviene</h2>
+      <p class="m-0 text-[17px] leading-relaxed text-hielo-2">Toma menos de un minuto. No le pedimos datos personales: el resultado lo envía usted por WhatsApp si quiere cotizar.</p>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <a href="/que-necesito" class="btn btn-solido">Empezar</a>
+      <a href="/guias" class="btn btn-borde-claro">Ver guías por tipo de inmueble</a>
+    </div>
+  </Seccion>
+
+  <!-- Cómo trabajamos -->
+  <Seccion fondo="marino" espacio="lg" claseInterna="flex flex-col gap-10">
+    <h2 class="titular-seccion m-0">Cómo trabajamos</h2>
+    <ol class="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-8 p-0">
+      {
+        veloServicios.map((s) => (
+          <li class="flex flex-col gap-2.5 border-t border-trazo-noche pt-5">
+            <span class="text-[13px] uppercase tracking-[0.14em] text-hielo-2">{s.paso}</span>
+            <span class="font-serif text-[28px]">{s.nombre}</span>
+            <span class="text-[15px] leading-relaxed text-hielo-3">{s.texto}</span>
+          </li>
+        ))
+      }
+    </ol>
+  </Seccion>
+
+  <!-- Visítenos -->
+  <Seccion claseInterna="flex flex-col gap-8">
+    <h2 class="titular-seccion m-0">Visítenos</h2>
+    <ul class="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-4 p-0">
+      {
+        veloSucursalesPublicas.map((s) => (
+          <li class="flex flex-col gap-2.5 border border-borde bg-papel p-7">
+            <span class="etiqueta text-gris">{s.estado}</span>
+            <span class="font-serif text-[26px]">{s.nombre}</span>
+            <span class="text-[15px] leading-relaxed text-gris">{s.domicilio}</span>
+            <a href="/sucursales" class="flex min-h-11 items-center text-[15px] font-semibold text-azul">
+              Ver ubicación y horario →
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </Seccion>
+
+  <!-- Contacto -->
+  <Seccion fondo="papel" espacio="sm" bordeSuperior claseInterna="flex flex-wrap items-center justify-between gap-6">
+    <h2 class="m-0 min-w-0 basis-[420px] flex-1 font-serif text-[clamp(28px,3vw,40px)] font-medium leading-[1.15]">
+      ¿Tiene una duda o necesita una cotización?
+    </h2>
+    <div class="flex flex-wrap gap-3">
+      <BotonWhatsApp evento="clic-whatsapp-cotizacion" />
+      <a href={veloEmpresa.telefono.href} class="btn btn-borde">Llamar {veloEmpresa.telefono.texto}</a>
+    </div>
+  </Seccion>
+</Base>

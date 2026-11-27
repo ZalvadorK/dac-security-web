@@ -1,0 +1,46 @@
+{
+  "_proposito": "Nombres convencionales prohibidos en código propio (ADR-0009). El vigía los busca en declaraciones (identificadores) y en literales que llegan a sumideros (valores). Agregar nombres aquí es libre; quitarlos es D2.",
+  "identificadores": [
+    "config", "configs", "configuration", "settings", "env", "environment", "secret", "secrets",
+    "apiKey", "api_key", "API_KEY", "APIKEY", "SECRET", "SECRET_KEY", "JWT_SECRET", "JWT_KEY",
+    "PRIVATE_KEY", "privateKey", "CLIENT_SECRET", "clientSecret", "credentials", "credential",
+    "serviceAccount", "SERVICE_ACCOUNT", "firebaseConfig", "FIREBASE_CONFIG", "FIREBASE_API_KEY",
+    "token", "tokens", "accessToken", "refreshToken", "idToken", "ACCESS_TOKEN", "REFRESH_TOKEN",
+    "password", "passwd", "pass", "pwd", "PASSWORD", "ADMIN_PASSWORD",
+    "app", "db", "database", "auth", "storage", "functions", "admin", "bucket", "firestore", "client",
+    "user", "users", "currentUser", "usuario", "usuarios", "admins", "administrador",
+    "isAdmin", "is_admin", "esAdmin", "IS_ADMIN", "ADMIN", "ADMIN_EMAIL", "ADMINS",
+    "role", "roles", "rol", "ROLE", "ROLES", "permissions", "claims", "customClaims",
+    "DB", "DB_URL", "DATABASE_URL", "MONGO_URI", "REDIS_URL", "CONNECTION_STRING",
+    "MAX_FILE_SIZE", "MAX_UPLOAD_SIZE", "MAX_SIZE", "MAX_BODY_SIZE", "FILE_SIZE_LIMIT",
+    "ALLOWED_TYPES", "ALLOWED_MIME_TYPES", "ALLOWED_EXTENSIONS", "MIME_TYPES", "UPLOAD_DIR",
+    "PORT", "HOST", "BASE_URL", "API_URL", "API_BASE", "ENDPOINT", "ENDPOINTS",
+    "PROJECT_ID", "STORAGE_BUCKET", "BUCKET_NAME", "REGION", "COLLECTION", "COLLECTIONS",
+    "createProduct", "updateProduct", "deleteProduct", "getProducts", "uploadFile", "upload",
+    "handler", "middleware", "validate", "sanitize", "validateInput", "sanitizeInput",
+    "TAMANO_MAXIMO", "TAMANIO_MAXIMO", "TIPOS_PERMITIDOS", "CLAVE_SECRETA", "CONTRASENA", "contrasena"
+  ],
+  "valores": [
+    "users", "user", "usuarios", "usuario", "admin", "admins", "administradores", "roles",
+    "products", "productos", "product", "producto", "items", "categories", "categorias",
+    "orders", "pedidos", "posts", "articles", "articulos", "promotions", "promociones",
+    "uploads", "files", "archivos", "images", "imagenes", "photos", "fotos", "documents",
+    "logs", "audit", "audit_log", "auditLog", "bitacora", "sessions", "settings", "config",
+    "branches", "sucursales", "reviews", "comentarios", "testimonials", "jobs", "trabajos",
+    "packages", "paquetes", "solutions", "soluciones", "services", "servicios",
+    "api", "createProduct", "updateProduct", "deleteProduct", "uploadFile", "upload", "publish",
+    "publicar", "rebuild", "backup", "respaldo"
+  ],
+  "rutas_panel": [
+    "/admin", "/administrador", "/login", "/signin", "/sign-in", "/logout", "/dashboard",
+    "/panel", "/api", "/auth", "/account", "/cuenta", "/acceso", "/entrar", "/products",
+    "/productos", "/upload", "/settings", "/config", "/wp-admin", "/backoffice"
+  ],
+  "claims": ["admin", "isAdmin", "role", "roles", "rol", "esAdmin", "superuser", "staff", "editor"],
+  "variables_entorno": [
+    "API_KEY", "SECRET", "SECRET_KEY", "JWT_SECRET", "PASSWORD", "ADMIN_PASSWORD", "ADMIN_EMAIL",
+    "DATABASE_URL", "DB_URL", "FIREBASE_API_KEY", "FIREBASE_PROJECT_ID", "FIREBASE_AUTH_DOMAIN",
+    "FIREBASE_STORAGE_BUCKET", "FIREBASE_APP_ID", "VITE_FIREBASE_API_KEY", "PUBLIC_FIREBASE_API_KEY",
+    "RECAPTCHA_SITE_KEY", "RECAPTCHA_SECRET", "UMAMI_WEBSITE_ID", "PROJECT_ID", "BUCKET"
+  ]
+}

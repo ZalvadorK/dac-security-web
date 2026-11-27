@@ -1,0 +1,2317 @@
+[
+  {
+    "id": "LdCkttxRkmSVvyaxLpxv",
+    "nombre": "Panel de alarma con comunicador WiFi",
+    "modelo": "DAC-AI-001",
+    "marca": null,
+    "descripcion": "Panel de alarma con comunicador WiFi integrado, que permite la comunicación con el centro de monitoreo y con la aplicación para recibir eventos en tiempo real. Cuando un sensor detecta actividad sospechosa, envía una señal al panel, que activa la sirena para disuadir al intruso y alertar a los ocupantes y a la central de monitoreo.",
+    "familia": "alarma-intrusion",
+    "necesidades": [
+      "hogar",
+      "comercio",
+      "condominios"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Comunicación",
+        "valor": "WiFi integrado"
+      },
+      {
+        "etiqueta": "Envía a",
+        "valor": "Centro de monitoreo y aplicación"
+      },
+      {
+        "etiqueta": "Eventos",
+        "valor": "En tiempo real"
+      }
+    ],
+    "foto": "6607f3c57ee7b161d795"
+  },
+  {
+    "id": "5gQhP45AJPEzpOgj0NTR",
+    "nombre": "Teclado de alarma con pantalla",
+    "modelo": "DAC-AI-002",
+    "marca": null,
+    "descripcion": "Teclado del sistema de alarma que presenta letras y números en pantalla, para leer rápidamente el estado del sistema.",
+    "familia": "alarma-intrusion",
+    "necesidades": [
+      "hogar",
+      "comercio",
+      "condominios"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Pantalla",
+        "valor": "Letras y números"
+      },
+      {
+        "etiqueta": "Uso",
+        "valor": "Armar, desarmar y consultar el estado"
+      }
+    ],
+    "foto": "23e3343f3dfe5d558ba7"
+  },
+  {
+    "id": "fQ1QhwPHfDoNzYx3CSI7",
+    "nombre": "Comunicador para controlar la alarma desde la aplicación",
+    "modelo": "DAC-AI-003",
+    "marca": "Garnet",
+    "descripcion": "Comunicador que permite usar la aplicación Garnet Control Plus para el control a distancia del sistema de alarma, automatismos y la visualización de cámaras.",
+    "familia": "alarma-intrusion",
+    "necesidades": [
+      "hogar",
+      "comercio",
+      "condominios"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Aplicación",
+        "valor": "Garnet Control Plus"
+      },
+      {
+        "etiqueta": "Funciones",
+        "valor": "Control a distancia, automatismos y cámaras"
+      }
+    ],
+    "foto": "7de7fbdc1c6003422355"
+  },
+  {
+    "id": "Y5wMuU7NZx7jWVw0loOy",
+    "nombre": "Sensor de movimiento infrarrojo de 10 m",
+    "modelo": "DAC-AI-004",
+    "marca": null,
+    "descripcion": "Sensor de movimiento basado en ondas infrarrojas que detecta objetos dentro de un rango de 10 metros. Cuenta con interruptor antisabotaje.",
+    "familia": "alarma-intrusion",
+    "necesidades": [
+      "hogar",
+      "comercio",
+      "condominios"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Tecnología",
+        "valor": "Infrarrojo"
+      },
+      {
+        "etiqueta": "Alcance",
+        "valor": "10 m"
+      },
+      {
+        "etiqueta": "Protección",
+        "valor": "Interruptor antisabotaje"
+      }
+    ],
+    "foto": "42c1b7669aed425c7c9d"
+  },
+  {
+    "id": "XT4Oh0LN47Ivh23t6b6R",
+    "nombre": "Sensor de apertura para puerta o ventana",
+    "modelo": "DAC-AI-009",
+    "marca": null,
+    "descripcion": "Sensor que detecta cuando se abre una puerta o una ventana. Cuenta con interruptor antisabotaje y su distancia de activación es de 16 mm.",
+    "familia": "alarma-intrusion",
+    "necesidades": [
+      "hogar",
+      "comercio",
+      "condominios"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Detecta",
+        "valor": "Apertura de puerta o ventana"
+      },
+      {
+        "etiqueta": "Distancia de activación",
+        "valor": "16 mm"
+      },
+      {
+        "etiqueta": "Protección",
+        "valor": "Interruptor antisabotaje"
+      }
+    ],
+    "foto": "6b95d4c40f3eedd51fb2"
+  },
+  {
+    "id": "HxUD4srZVqLlrVXH2C1f",
+    "nombre": "Sirena programable de 3 tonos",
+    "modelo": "DAC-AI-010",
+    "marca": null,
+    "descripcion": "Sirena programable con 3 tonos, prealarma, LED multifunción y memoria de alarma.",
+    "familia": "alarma-intrusion",
+    "necesidades": [
+      "hogar",
+      "comercio",
+      "condominios"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Tonos",
+        "valor": "3, programables"
+      },
+      {
+        "etiqueta": "Funciones",
+        "valor": "Prealarma y memoria de alarma"
+      },
+      {
+        "etiqueta": "Indicador",
+        "valor": "LED multifunción"
+      }
+    ],
+    "foto": "46a5e52fa18121bd22fb"
+  },
+  {
+    "id": "R9WtWf2tJZrYeOhLEnpl",
+    "nombre": "Sirena interior piezoeléctrica con prealarma",
+    "modelo": "DAC-AI-011",
+    "marca": null,
+    "descripcion": "Sirena para interior, piezoeléctrica, con función de prealarma.",
+    "familia": "alarma-intrusion",
+    "necesidades": [
+      "hogar",
+      "comercio",
+      "condominios"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Tipo",
+        "valor": "Piezoeléctrica"
+      },
+      {
+        "etiqueta": "Ubicación",
+        "valor": "Interior"
+      },
+      {
+        "etiqueta": "Funciones",
+        "valor": "Prealarma"
+      }
+    ],
+    "foto": "f167d8f52aad32f31fce"
+  },
+  {
+    "id": "sB6gDPEkJe94xxmp1zfe",
+    "nombre": "Sensor de movimiento inalámbrico de doble tecnología OPTEX",
+    "modelo": "DAC-AI-012",
+    "marca": "OPTEX",
+    "descripcion": "Sensor de movimiento inalámbrico con tecnología dual resistente, basada en el módulo de microondas chapado en oro de OPTEX, con doble protección conductiva contra perturbaciones de luz brillante.",
+    "familia": "alarma-intrusion",
+    "necesidades": [
+      "hogar",
+      "comercio",
+      "empresa"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Conexión",
+        "valor": "Inalámbrica"
+      },
+      {
+        "etiqueta": "Tecnología",
+        "valor": "Dual, con módulo de microondas"
+      },
+      {
+        "etiqueta": "Protección",
+        "valor": "Doble protección contra luz brillante"
+      }
+    ],
+    "foto": "ee26669eae3d024d499d"
+  },
+  {
+    "id": "qDndezGJv7DanxBQMMXP",
+    "nombre": "Sensor OPTEX FlipX Estándar, Grado 2",
+    "modelo": "DAC-AI-013",
+    "marca": "OPTEX",
+    "descripcion": "Sensor piroeléctrico con elemento de detección de personas que crea áreas de detección del tamaño de un ser humano, con mayor tolerancia a las mascotas. Tiene tecnología dual, PIR y microondas, para mejorar el rendimiento en interiores difíciles. Girando la lente FlipX 180 grados cambia de detección amplia a estrecha, para adaptarse a distintas aplicaciones.",
+    "familia": "alarma-intrusion",
+    "necesidades": [
+      "hogar",
+      "comercio"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Certificación",
+        "valor": "Grado 2"
+      },
+      {
+        "etiqueta": "Tecnología",
+        "valor": "Dual: PIR y microondas"
+      },
+      {
+        "etiqueta": "Mascotas",
+        "valor": "Mayor tolerancia"
+      },
+      {
+        "etiqueta": "Lente",
+        "valor": "FlipX, amplia o estrecha"
+      }
+    ],
+    "foto": "0e4953f9fdb32c72b43a"
+  },
+  {
+    "id": "4wBifHUDM11nwrsjSGfN",
+    "nombre": "Sensor OPTEX FlipX Profesional, Grado 2",
+    "modelo": "DAC-AI-014",
+    "marca": "OPTEX",
+    "descripcion": "Tiene todas las funciones del modelo FlipX Estándar y un rango de detección ampliado que cubre áreas de hasta 15 m en detección amplia y 24 m en detección estrecha. Para resistir climas cálidos y húmedos, la versión de doble tecnología incluye la tecnología Tough Mod de OPTEX. Girando la lente FlipX 180 grados cambia de detección amplia a estrecha, para adaptarse a distintas aplicaciones.",
+    "familia": "alarma-intrusion",
+    "necesidades": [
+      "comercio",
+      "empresa"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Certificación",
+        "valor": "Grado 2"
+      },
+      {
+        "etiqueta": "Alcance",
+        "valor": "15 m amplia, 24 m estrecha"
+      },
+      {
+        "etiqueta": "Clima",
+        "valor": "Tough Mod para calor y humedad"
+      },
+      {
+        "etiqueta": "Lente",
+        "valor": "FlipX, amplia o estrecha"
+      }
+    ],
+    "foto": "1acbae72e65b386eb98a"
+  },
+  {
+    "id": "woLfqcCCCr3u6D5FPPB0",
+    "nombre": "Sensor OPTEX FlipX Advanced, Grado 3",
+    "modelo": "DAC-AI-015",
+    "marca": "OPTEX",
+    "descripcion": "Sensor de interior de Grado 3 con doble tecnología, PIR y microondas, y antienmascaramiento. Su lente rotatoria da detección amplia y estrecha en un solo sensor. Está diseñado para sitios de alta seguridad, con un rendimiento de captura muy alto y ajustes de sensibilidad avanzados para mayor precisión y fiabilidad.",
+    "familia": "alarma-intrusion",
+    "necesidades": [
+      "empresa",
+      "gobierno",
+      "comercio"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Certificación",
+        "valor": "Grado 3"
+      },
+      {
+        "etiqueta": "Tecnología",
+        "valor": "Dual: PIR y microondas"
+      },
+      {
+        "etiqueta": "Protección",
+        "valor": "Antienmascaramiento"
+      },
+      {
+        "etiqueta": "Uso",
+        "valor": "Sitios de alta seguridad"
+      }
+    ],
+    "foto": "7884d59595f89363a296"
+  },
+  {
+    "id": "IbeUNtz0QcsRTPwpZZI4",
+    "nombre": "Barrera peatonal abatible con detector de metales integrado",
+    "modelo": "DAC-CA-001",
+    "marca": null,
+    "descripcion": "Barrera peatonal tipo swing con detector de metales integrado: cuando detecta materiales metálicos, bloquea el paso del peatón.",
+    "familia": "control-acceso",
+    "necesidades": [
+      "gobierno",
+      "empresa",
+      "escuelas"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Tipo",
+        "valor": "Abatible (swing)"
+      },
+      {
+        "etiqueta": "Detección",
+        "valor": "Detector de metales integrado"
+      },
+      {
+        "etiqueta": "Uso",
+        "valor": "Acceso peatonal"
+      }
+    ],
+    "foto": "574a154c3fa808ce3844"
+  },
+  {
+    "id": "pxOkkzKeLO04rgsxD2Ya",
+    "nombre": "Barrera abatible de cortesía biométrica",
+    "modelo": "DAC-CA-002",
+    "marca": null,
+    "descripcion": "Barrera abatible de cortesía con control eléctrico bilateral. Puede integrar dispositivos de control de acceso como RFID y reconocimiento de huella digital, de rostro y de vena.",
+    "familia": "control-acceso",
+    "necesidades": [
+      "empresa",
+      "gobierno"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Control",
+        "valor": "Eléctrico bilateral"
+      },
+      {
+        "etiqueta": "Integra",
+        "valor": "RFID, huella digital, rostro y vena"
+      },
+      {
+        "etiqueta": "Uso",
+        "valor": "Acceso peatonal"
+      }
+    ],
+    "foto": "4cd9c08d6e0a0cd8e21d"
+  },
+  {
+    "id": "KOkNlu0zyjnXtCPK1RvS",
+    "nombre": "Torniquete biométrico",
+    "modelo": "DAC-CA-003",
+    "marca": null,
+    "descripcion": "Torniquete que opera con la señal del controlador de acceso o de un botón y permite el paso de una persona a la vez. Ajustando el mecanismo, también puede dar acceso libre en una dirección.",
+    "familia": "control-acceso",
+    "necesidades": [
+      "empresa",
+      "gobierno",
+      "escuelas"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Paso",
+        "valor": "Una persona a la vez"
+      },
+      {
+        "etiqueta": "Mando",
+        "valor": "Controlador de acceso o botón"
+      },
+      {
+        "etiqueta": "Uso",
+        "valor": "Acceso peatonal"
+      }
+    ],
+    "foto": "fd123ee9e4d2cb425e2a"
+  },
+  {
+    "id": "inM410WLyAeTmpGCKvGb",
+    "nombre": "Torniquete bidireccional con brazo abatible",
+    "modelo": "DAC-CA-004",
+    "marca": null,
+    "descripcion": "Torniquete de diseño compacto que ofrece una solución rentable y ahorra espacio en múltiples escenarios, como oficinas corporativas.",
+    "familia": "control-acceso",
+    "necesidades": [
+      "empresa",
+      "gobierno",
+      "escuelas"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Sentido",
+        "valor": "Bidireccional"
+      },
+      {
+        "etiqueta": "Brazo",
+        "valor": "Abatible"
+      },
+      {
+        "etiqueta": "Uso",
+        "valor": "Acceso peatonal"
+      }
+    ],
+    "foto": "3ada5003f4df489233e6"
+  },
+  {
+    "id": "IHoFSO8X8EcDsF0KeqHT",
+    "nombre": "Barrera vehicular con pantalla para publicidad comercial",
+    "modelo": "DAC-CA-005",
+    "marca": null,
+    "descripcion": "Barrera vehicular equipada con una pantalla LCD TFT y sistema Android integrado para mostrar publicidad digital. Supera a las barreras con carteles fijos y ofrece ahorros en costos de material y de mano de obra para su instalación y mantenimiento.",
+    "familia": "control-acceso",
+    "necesidades": [
+      "comercio",
+      "condominios",
+      "empresa"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Pantalla",
+        "valor": "LCD TFT"
+      },
+      {
+        "etiqueta": "Sistema",
+        "valor": "Android integrado"
+      },
+      {
+        "etiqueta": "Uso",
+        "valor": "Acceso vehicular"
+      }
+    ],
+    "foto": "8fc6e2e73ea602ef4fdb"
+  },
+  {
+    "id": "229Dajzc44lMUNGqt6k8",
+    "nombre": "Barrera vehicular con brazo recto",
+    "modelo": "DAC-CA-006",
+    "marca": null,
+    "descripcion": "Barrera de chasis elegante con control programable y motor de corriente directa sin escobillas de alta eficiencia. Sus luces LED integradas indican el modo de encendido y apagado de la barrera. Es adecuada para estacionamientos amplios.",
+    "familia": "control-acceso",
+    "necesidades": [
+      "condominios",
+      "comercio",
+      "empresa"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Control",
+        "valor": "Programable"
+      },
+      {
+        "etiqueta": "Motor",
+        "valor": "Corriente directa sin escobillas"
+      },
+      {
+        "etiqueta": "Indicadores",
+        "valor": "Luces LED integradas"
+      },
+      {
+        "etiqueta": "Uso",
+        "valor": "Acceso vehicular, estacionamientos amplios"
+      }
+    ],
+    "foto": "0c616d3f36067bc395ca"
+  },
+  {
+    "id": "aaD8akLEtQeqDDo283gG",
+    "nombre": "Bolardo automático Pro",
+    "modelo": "DAC-CA-007",
+    "marca": null,
+    "descripcion": "Bolardo automático de alta calidad diseñado para brindar protección de alta seguridad en lugares donde es imperativo prevenir una intrusión forzada de vehículos.",
+    "familia": "control-acceso",
+    "necesidades": [
+      "gobierno",
+      "empresa"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Tipo",
+        "valor": "Bolardo automático"
+      },
+      {
+        "etiqueta": "Uso",
+        "valor": "Protección contra intrusión vehicular"
+      }
+    ],
+    "foto": "c7fa7254e276ca0328ff"
+  },
+  {
+    "id": "OeOp98xBoEP4KdLjraoa",
+    "nombre": "Terminal biométrica de huella para asistencia, hasta 10,000 huellas",
+    "modelo": "DAC-CA-008",
+    "marca": null,
+    "descripcion": "Terminal biométrica IP de huella digital para control de tiempo y asistencia. Cuenta con un algoritmo reciente de huella digital que puede almacenar hasta 10,000 plantillas. Se puede conectar a cerraduras eléctricas, sensores de puerta y botones de salida.",
+    "familia": "control-acceso",
+    "necesidades": [
+      "empresa",
+      "comercio",
+      "escuelas",
+      "gobierno"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Identificación",
+        "valor": "Huella digital"
+      },
+      {
+        "etiqueta": "Capacidad",
+        "valor": "Hasta 10,000 plantillas"
+      },
+      {
+        "etiqueta": "Conexiones",
+        "valor": "Cerradura eléctrica, sensor de puerta y botón de salida"
+      },
+      {
+        "etiqueta": "Red",
+        "valor": "IP"
+      }
+    ],
+    "foto": "206ea7462f9990ba3f8f"
+  },
+  {
+    "id": "GTsYgsonW9IrBTnsJQoo",
+    "nombre": "Terminal biométrica de huella con batería de respaldo",
+    "modelo": "DAC-CA-009",
+    "marca": null,
+    "descripcion": "Terminal biométrica IP de huella digital para asistencia que admite la conexión de una cerradura eléctrica y de un botón de salida. Está equipada con batería de respaldo para seguir operando en caso de un corte de energía.",
+    "familia": "control-acceso",
+    "necesidades": [
+      "empresa",
+      "comercio",
+      "escuelas",
+      "gobierno"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Identificación",
+        "valor": "Huella digital"
+      },
+      {
+        "etiqueta": "Respaldo",
+        "valor": "Batería para cortes de energía"
+      },
+      {
+        "etiqueta": "Conexiones",
+        "valor": "Cerradura eléctrica y botón de salida"
+      },
+      {
+        "etiqueta": "Red",
+        "valor": "IP"
+      }
+    ],
+    "foto": "63af9c71cf971c0f71fc"
+  },
+  {
+    "id": "MkfwDimu2NJlwCpIZUSP",
+    "nombre": "Terminal biométrica de huella administrable por red y USB",
+    "modelo": "DAC-CA-010",
+    "marca": null,
+    "descripcion": "Terminal biométrica IP de huella digital para asistencia, que se administra por red mediante su interfaz TCP/IP. Su puerto USB permite transferir los datos de forma manual con una memoria USB o exportarlos a Excel.",
+    "familia": "control-acceso",
+    "necesidades": [
+      "empresa",
+      "comercio",
+      "escuelas",
+      "gobierno"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Identificación",
+        "valor": "Huella digital"
+      },
+      {
+        "etiqueta": "Administración",
+        "valor": "Por red TCP/IP"
+      },
+      {
+        "etiqueta": "Datos",
+        "valor": "Puerto USB, exportación a Excel"
+      }
+    ],
+    "foto": "6273af9e95f620d3b074"
+  },
+  {
+    "id": "o787sihYt59u2H46AvCj",
+    "nombre": "Lámpara estroboscópica roja para techo, candelas seleccionables",
+    "modelo": "DAC-IN-001",
+    "marca": null,
+    "descripcion": "Lámpara estroboscópica para montaje en techo, color rojo, con nivel de candelas seleccionable. Los sistemas de detección de incendios detectan alguna de las tres características del fuego: el humo, el calor o la radiación de la llama.",
+    "familia": "incendios",
+    "necesidades": [
+      "empresa",
+      "escuelas",
+      "gobierno",
+      "comercio"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Montaje",
+        "valor": "Techo"
+      },
+      {
+        "etiqueta": "Color",
+        "valor": "Rojo"
+      },
+      {
+        "etiqueta": "Intensidad",
+        "valor": "Nivel de candelas seleccionable"
+      }
+    ],
+    "foto": "0a7c203fd7cb9c574d46"
+  },
+  {
+    "id": "L1ZCVtFjTngoKn97diPE",
+    "nombre": "Detector direccionable de temperatura fija a 57 °C",
+    "modelo": "DAC-IN-002",
+    "marca": null,
+    "descripcion": "Detector direccionable de temperatura fija a 57 °C para uso con paneles direccionables. Los sistemas de detección de incendios detectan alguna de las tres características del fuego: el humo, el calor o la radiación de la llama.",
+    "familia": "incendios",
+    "necesidades": [
+      "empresa",
+      "escuelas",
+      "gobierno",
+      "comercio"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Detección",
+        "valor": "Temperatura fija a 57 °C"
+      },
+      {
+        "etiqueta": "Compatibilidad",
+        "valor": "Paneles direccionables"
+      }
+    ],
+    "foto": "5e26d9d66351691b02ea"
+  },
+  {
+    "id": "maMWxkmiTI3GdNOyaUtT",
+    "nombre": "Panel de detección de incendios direccionable",
+    "modelo": "DAC-IN-003",
+    "marca": null,
+    "descripcion": "Panel de detección de incendios con iniciación y notificación direccionables, base del sistema de detección. Los sistemas de detección de incendios detectan alguna de las tres características del fuego: el humo, el calor o la radiación de la llama.",
+    "familia": "incendios",
+    "necesidades": [
+      "empresa",
+      "escuelas",
+      "gobierno",
+      "comercio"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Tipo",
+        "valor": "Direccionable"
+      },
+      {
+        "etiqueta": "Funciones",
+        "valor": "Iniciación y notificación"
+      }
+    ],
+    "foto": "834fdfd2d689a1eaec66"
+  },
+  {
+    "id": "F0FrXPZALg1aSMw6uLls",
+    "nombre": "Detector convencional de humo y temperatura, fototérmico",
+    "modelo": "DAC-IN-004",
+    "marca": null,
+    "descripcion": "Detector convencional de humo y temperatura a 57 °C, fototérmico, de 12/24 VCC, con LED y conexión a 2 hilos. Los sistemas de detección de incendios detectan alguna de las tres características del fuego: el humo, el calor o la radiación de la llama.",
+    "familia": "incendios",
+    "necesidades": [
+      "empresa",
+      "escuelas",
+      "gobierno",
+      "comercio",
+      "condominios"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Detección",
+        "valor": "Humo y temperatura (57 °C)"
+      },
+      {
+        "etiqueta": "Alimentación",
+        "valor": "12/24 VCC"
+      },
+      {
+        "etiqueta": "Conexión",
+        "valor": "2 hilos"
+      },
+      {
+        "etiqueta": "Indicador",
+        "valor": "LED"
+      }
+    ],
+    "foto": "ea59ff0c15f51cbba520"
+  },
+  {
+    "id": "nC1Sox5p6BBHNLO455xp",
+    "nombre": "Detector de monóxido de carbono para techo",
+    "modelo": "DAC-IN-005",
+    "marca": null,
+    "descripcion": "Detector de monóxido de carbono con montaje en techo, parte de los sistemas de detección de incendios y protección civil.",
+    "familia": "incendios",
+    "necesidades": [
+      "hogar",
+      "comercio",
+      "condominios",
+      "empresa",
+      "escuelas"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Detecta",
+        "valor": "Monóxido de carbono"
+      },
+      {
+        "etiqueta": "Montaje",
+        "valor": "Techo"
+      }
+    ],
+    "foto": "57d3fc49e59159a22d65"
+  },
+  {
+    "id": "TIf0Vkhh2QJe6EF5YLeG",
+    "nombre": "Sirena con estrobo multicandela direccionable para muro",
+    "modelo": "DAC-IN-006",
+    "marca": null,
+    "descripcion": "Sirena con estrobo multicandela direccionable, color rojo, con leyenda FIRE, para montaje en muro. Los sistemas de detección de incendios detectan alguna de las tres características del fuego: el humo, el calor o la radiación de la llama.",
+    "familia": "incendios",
+    "necesidades": [
+      "empresa",
+      "escuelas",
+      "gobierno",
+      "comercio"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Tipo",
+        "valor": "Sirena con estrobo multicandela"
+      },
+      {
+        "etiqueta": "Montaje",
+        "valor": "Muro"
+      },
+      {
+        "etiqueta": "Color",
+        "valor": "Rojo, leyenda FIRE"
+      },
+      {
+        "etiqueta": "Compatibilidad",
+        "valor": "Direccionable"
+      }
+    ],
+    "foto": "9c69cfbcf066867150df"
+  },
+  {
+    "id": "CIMD5NcsiFRS9pwurG6m",
+    "nombre": "Estación manual direccionable de acción simple",
+    "modelo": "DAC-IN-007",
+    "marca": null,
+    "descripcion": "Estación manual direccionable de acción simple, con la leyenda Alarma fuego en español, para activar la alarma de forma manual.",
+    "familia": "incendios",
+    "necesidades": [
+      "empresa",
+      "escuelas",
+      "gobierno",
+      "comercio"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Acción",
+        "valor": "Simple"
+      },
+      {
+        "etiqueta": "Leyenda",
+        "valor": "Alarma fuego, en español"
+      },
+      {
+        "etiqueta": "Compatibilidad",
+        "valor": "Direccionable"
+      }
+    ],
+    "foto": "ae0931171bdd4efbb2d1"
+  },
+  {
+    "id": "AdljnihfwJvARDGoRDkT",
+    "nombre": "Anunciador remoto con pantalla LCD",
+    "modelo": "DAC-IN-008",
+    "marca": null,
+    "descripcion": "Anunciador remoto FS con pantalla LCD para consultar el estado del sistema de detección de incendios desde otro punto del inmueble.",
+    "familia": "incendios",
+    "necesidades": [
+      "empresa",
+      "escuelas",
+      "gobierno"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Pantalla",
+        "valor": "LCD"
+      },
+      {
+        "etiqueta": "Uso",
+        "valor": "Anunciador remoto del sistema de detección"
+      }
+    ],
+    "foto": "0d8b79fe74b7583aa3e4"
+  },
+  {
+    "id": "eNYYCY134TJYAzxjhFJG",
+    "nombre": "Equipo de bombeo integrado contra incendio",
+    "modelo": "DAC-IN-009",
+    "marca": null,
+    "descripcion": "Equipo de bombeo para sistema de protección contra incendio, totalmente integrado: todos sus elementos están interconectados y cableados formando una sola unidad. Forma parte de los sistemas de extinción automática.",
+    "familia": "incendios",
+    "necesidades": [
+      "empresa",
+      "gobierno"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Tipo",
+        "valor": "Equipo de bombeo integrado"
+      },
+      {
+        "etiqueta": "Sistema",
+        "valor": "Extinción automática"
+      }
+    ],
+    "foto": "8ec7495760052c819eb6"
+  },
+  {
+    "id": "8MDAfvbs9EKu0aZGAfLO",
+    "nombre": "Equipo contra incendio para cuarto de bombas",
+    "modelo": "DAC-IN-010",
+    "marca": null,
+    "descripcion": "Equipo contra incendio fabricado con la más alta calidad en materiales y partes electrónicas. Se instala en el cuarto de bombas, que de preferencia debe ser un edificio separado de construcción no combustible y amplio, para disponer adecuadamente las tuberías y los equipos.",
+    "familia": "incendios",
+    "necesidades": [
+      "empresa",
+      "gobierno"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Sistema",
+        "valor": "Extinción automática"
+      },
+      {
+        "etiqueta": "Ubicación",
+        "valor": "Cuarto de bombas"
+      }
+    ],
+    "foto": "6a044b46b28b88fe11e8"
+  },
+  {
+    "id": "f7pd8qIA16JvafWnMaTZ",
+    "nombre": "Sistema de rociadores contra incendio",
+    "modelo": "DAC-IN-011",
+    "marca": null,
+    "descripcion": "Los rociadores son dispositivos de seguridad diseñados para detectar y controlar incendios en su etapa inicial. El sistema consiste en una red de tuberías y boquillas conectadas a una fuente de agua.",
+    "familia": "incendios",
+    "necesidades": [
+      "empresa",
+      "gobierno",
+      "comercio"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Tipo",
+        "valor": "Rociadores (sprinklers)"
+      },
+      {
+        "etiqueta": "Sistema",
+        "valor": "Extinción automática por agua"
+      }
+    ],
+    "foto": "21255bd163816226a091"
+  },
+  {
+    "id": "8OBHpdT1SjWaxmX9tJOz",
+    "nombre": "Extintor de polvo químico seco ABC multipropósito",
+    "modelo": "DAC-IN-012",
+    "marca": null,
+    "descripcion": "Extintor de polvo químico seco ABC multipropósito. Forma parte de los sistemas de extinción manual de incendios.",
+    "familia": "incendios",
+    "necesidades": [
+      "hogar",
+      "comercio",
+      "empresa",
+      "escuelas",
+      "condominios",
+      "gobierno"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Agente",
+        "valor": "Polvo químico seco ABC, multipropósito"
+      },
+      {
+        "etiqueta": "Sistema",
+        "valor": "Extinción manual"
+      }
+    ],
+    "foto": "c3afd6f2705152d4c9d0"
+  },
+  {
+    "id": "D3ZPsKFW0qEjwUgyieFZ",
+    "nombre": "Extintor de polvo químico seco regular",
+    "modelo": "DAC-IN-013",
+    "marca": null,
+    "descripcion": "Extintor de polvo químico seco regular. Forma parte de los sistemas de extinción manual de incendios.",
+    "familia": "incendios",
+    "necesidades": [
+      "comercio",
+      "empresa"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Agente",
+        "valor": "Polvo químico seco regular"
+      },
+      {
+        "etiqueta": "Sistema",
+        "valor": "Extinción manual"
+      }
+    ],
+    "foto": "50fc24fcbd45cb92fdb2"
+  },
+  {
+    "id": "uOuTcZpkimW9HTkSEEy9",
+    "nombre": "Extintor de polvo químico seco púrpura K",
+    "modelo": "DAC-IN-014",
+    "marca": null,
+    "descripcion": "Extintor de polvo químico seco púrpura K. Forma parte de los sistemas de extinción manual de incendios.",
+    "familia": "incendios",
+    "necesidades": [
+      "empresa"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Agente",
+        "valor": "Polvo químico seco púrpura K"
+      },
+      {
+        "etiqueta": "Sistema",
+        "valor": "Extinción manual"
+      }
+    ],
+    "foto": "5d36668975ce037a58d2"
+  },
+  {
+    "id": "xIFzPbpiNhPn0Yteq0JG",
+    "nombre": "Extintor de químico húmedo clase K",
+    "modelo": "DAC-IN-015",
+    "marca": null,
+    "descripcion": "Extintor de químico húmedo clase K. Forma parte de los sistemas de extinción manual de incendios.",
+    "familia": "incendios",
+    "necesidades": [
+      "comercio",
+      "empresa"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Agente",
+        "valor": "Químico húmedo clase K"
+      },
+      {
+        "etiqueta": "Sistema",
+        "valor": "Extinción manual"
+      }
+    ],
+    "foto": "0c39ce2ca97bfd4eca46"
+  },
+  {
+    "id": "C3ertoHL0muUbWB7M5N4",
+    "nombre": "Extintor de dióxido de carbono (CO2)",
+    "modelo": "DAC-IN-016",
+    "marca": null,
+    "descripcion": "Extintor de dióxido de carbono (CO2). Forma parte de los sistemas de extinción manual de incendios.",
+    "familia": "incendios",
+    "necesidades": [
+      "comercio",
+      "empresa",
+      "gobierno"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Agente",
+        "valor": "Dióxido de carbono (CO2)"
+      },
+      {
+        "etiqueta": "Sistema",
+        "valor": "Extinción manual"
+      }
+    ],
+    "foto": "a585612816816972a7fa"
+  },
+  {
+    "id": "q1siy9tXcxVA1sqjQfqW",
+    "nombre": "Casco SPECFIT 8700 tipo cachucha con suspensión de 6 puntos",
+    "modelo": "DAC-PP-001",
+    "marca": "SPECFIT",
+    "descripcion": "Casco de seguridad SPECFIT 8700 de polietileno blanco, tipo cachucha, con suspensión de 6 puntos y ajuste de matraca.",
+    "familia": "proteccion-personal",
+    "necesidades": [
+      "empresa",
+      "gobierno"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Material",
+        "valor": "Polietileno"
+      },
+      {
+        "etiqueta": "Color",
+        "valor": "Blanco"
+      },
+      {
+        "etiqueta": "Suspensión",
+        "valor": "6 puntos, ajuste de matraca"
+      },
+      {
+        "etiqueta": "Protección",
+        "valor": "Cabeza"
+      }
+    ],
+    "foto": "37cefd331ae5e8fbabe6"
+  },
+  {
+    "id": "WlI6ja7gWUPPuTbpDuDv",
+    "nombre": "Casco de ala amplia MSA V-Gard con suspensión Fas-Trac",
+    "modelo": "DAC-PP-002",
+    "marca": "MSA",
+    "descripcion": "Casco de seguridad de ala amplia MSA V-Gard, color blanco, con suspensión Fas-Trac.",
+    "familia": "proteccion-personal",
+    "necesidades": [
+      "empresa",
+      "gobierno"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Tipo",
+        "valor": "Ala amplia"
+      },
+      {
+        "etiqueta": "Color",
+        "valor": "Blanco"
+      },
+      {
+        "etiqueta": "Suspensión",
+        "valor": "Fas-Trac"
+      },
+      {
+        "etiqueta": "Protección",
+        "valor": "Cabeza"
+      }
+    ],
+    "foto": "f165c6f93a341907ba85"
+  },
+  {
+    "id": "ktJFzKZOq2k3w1pKp1He",
+    "nombre": "Cabezal MCR con corona de nylon y suspensión de matraca",
+    "modelo": "DAC-PP-003",
+    "marca": "MCR",
+    "descripcion": "Cabezal MCR con corona de nylon azul y suspensión de matraca, de la línea de protección a la cabeza y facial.",
+    "familia": "proteccion-personal",
+    "necesidades": [
+      "empresa",
+      "gobierno"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Material",
+        "valor": "Nylon"
+      },
+      {
+        "etiqueta": "Color",
+        "valor": "Azul"
+      },
+      {
+        "etiqueta": "Suspensión",
+        "valor": "Matraca"
+      },
+      {
+        "etiqueta": "Protección",
+        "valor": "Cabeza y cara"
+      }
+    ],
+    "foto": "2a74bc621fd147c7e0cb"
+  },
+  {
+    "id": "WxVP5j600C0kIOO6sV1F",
+    "nombre": "Capucha para soldador de mezclilla de 14 oz",
+    "modelo": "DAC-PP-004",
+    "marca": null,
+    "descripcion": "Capucha para soldador de mezclilla azul marino de 14 onzas, de la línea de protección a la cabeza y facial.",
+    "familia": "proteccion-personal",
+    "necesidades": [
+      "empresa",
+      "gobierno"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Material",
+        "valor": "Mezclilla de 14 oz"
+      },
+      {
+        "etiqueta": "Color",
+        "valor": "Azul marino"
+      },
+      {
+        "etiqueta": "Uso",
+        "valor": "Soldadura"
+      }
+    ],
+    "foto": "8aa312d153ae708fd6e3"
+  },
+  {
+    "id": "kd3QhBRXfWxKMGZdMHfS",
+    "nombre": "Tapón auditivo desechable SPECFIT EC1007A con cordón",
+    "modelo": "DAC-PP-005",
+    "marca": "SPECFIT",
+    "descripcion": "Tapón auditivo desechable SPECFIT EC1007A de espuma de poliuretano verde, con cordón de PVC y nylon.",
+    "familia": "proteccion-personal",
+    "necesidades": [
+      "empresa",
+      "gobierno"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Material",
+        "valor": "Espuma de poliuretano"
+      },
+      {
+        "etiqueta": "Cordón",
+        "valor": "PVC y nylon"
+      },
+      {
+        "etiqueta": "Uso",
+        "valor": "Desechable"
+      },
+      {
+        "etiqueta": "Protección",
+        "valor": "Auditiva"
+      }
+    ],
+    "foto": "4556ccf0c2310c99638b"
+  },
+  {
+    "id": "ERBmtDi2QU2hPR570WDd",
+    "nombre": "Tapón auditivo reutilizable SPECFIT Silent Master, NRR 22 dB",
+    "modelo": "DAC-PP-006",
+    "marca": "SPECFIT",
+    "descripcion": "Tapón auditivo reutilizable SPECFIT Silent Master de TPR, con reducción de ruido NRR de 22 dB, cordón y estuche.",
+    "familia": "proteccion-personal",
+    "necesidades": [
+      "empresa",
+      "gobierno"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Material",
+        "valor": "TPR"
+      },
+      {
+        "etiqueta": "Reducción de ruido",
+        "valor": "NRR 22 dB"
+      },
+      {
+        "etiqueta": "Incluye",
+        "valor": "Cordón y estuche"
+      },
+      {
+        "etiqueta": "Uso",
+        "valor": "Reutilizable"
+      }
+    ],
+    "foto": "c2eb825a549522185a1c"
+  },
+  {
+    "id": "1Clky9etgZNqKxcLOsBP",
+    "nombre": "Orejera 3M Peltor Optime 98 H9P3E adaptable a casco",
+    "modelo": "DAC-PP-007",
+    "marca": "3M",
+    "descripcion": "Orejera 3M Peltor Optime serie 98, modelo H9P3E, adaptable a casco, con reducción de ruido NRR de 23 dB.",
+    "familia": "proteccion-personal",
+    "necesidades": [
+      "empresa",
+      "gobierno"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Modelo",
+        "valor": "H9P3E, serie Optime 98"
+      },
+      {
+        "etiqueta": "Reducción de ruido",
+        "valor": "NRR 23 dB"
+      },
+      {
+        "etiqueta": "Montaje",
+        "valor": "Adaptable a casco"
+      }
+    ],
+    "foto": "cddc74e9521aabd517cf"
+  },
+  {
+    "id": "KNrZoxoFxSR68KrR3WXk",
+    "nombre": "Orejera MSA V-Gard adaptable a casco, NRR 22 dB",
+    "modelo": "DAC-PP-008",
+    "marca": "MSA",
+    "descripcion": "Orejera MSA V-Gard adaptable a casco, en color negro con verde, con reducción de ruido NRR de 22 dB.",
+    "familia": "proteccion-personal",
+    "necesidades": [
+      "empresa",
+      "gobierno"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Reducción de ruido",
+        "valor": "NRR 22 dB"
+      },
+      {
+        "etiqueta": "Color",
+        "valor": "Negro con verde"
+      },
+      {
+        "etiqueta": "Montaje",
+        "valor": "Adaptable a casco"
+      }
+    ],
+    "foto": "01f9f39c5eed825322fb"
+  },
+  {
+    "id": "xUsBuAi7DDoWrSEVhv4s",
+    "nombre": "Lente de seguridad Crews Checklite de mica clara",
+    "modelo": "DAC-PP-009",
+    "marca": "Crews",
+    "descripcion": "Lente de seguridad Crews Checklite con mica clara y recubrimiento.",
+    "familia": "proteccion-personal",
+    "necesidades": [
+      "empresa",
+      "gobierno"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Mica",
+        "valor": "Clara, con recubrimiento"
+      },
+      {
+        "etiqueta": "Protección",
+        "valor": "Visual"
+      }
+    ],
+    "foto": "4727a23c2447b3a62d93"
+  },
+  {
+    "id": "sDJrhM1hQUcaK8qMO0Hh",
+    "nombre": "Lente de seguridad MCR Stratos de mica gris antirrayaduras",
+    "modelo": "DAC-PP-010",
+    "marca": "MCR",
+    "descripcion": "Lente de seguridad MCR Stratos con armazón negro y mica gris antirrayaduras.",
+    "familia": "proteccion-personal",
+    "necesidades": [
+      "empresa",
+      "gobierno"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Armazón",
+        "valor": "Negro"
+      },
+      {
+        "etiqueta": "Mica",
+        "valor": "Gris, antirrayaduras"
+      },
+      {
+        "etiqueta": "Protección",
+        "valor": "Visual"
+      }
+    ],
+    "foto": "a492681838068c231959"
+  },
+  {
+    "id": "NTMiH8nPx6HWXe7IdpqN",
+    "nombre": "Goggle Maxpro contra salpicaduras, antiempañante",
+    "modelo": "DAC-PP-011",
+    "marca": "Maxpro",
+    "descripcion": "Goggle Maxpro contra salpicaduras, de mica clara antiempañante y antirrayaduras, con banda elástica.",
+    "familia": "proteccion-personal",
+    "necesidades": [
+      "empresa",
+      "gobierno"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Mica",
+        "valor": "Clara, antiempañante y antirrayaduras"
+      },
+      {
+        "etiqueta": "Sujeción",
+        "valor": "Banda elástica"
+      },
+      {
+        "etiqueta": "Protección",
+        "valor": "Salpicaduras"
+      }
+    ],
+    "foto": "cc57e42862e1c8a82281"
+  },
+  {
+    "id": "RbbV7POUXmKm4s8iIBTA",
+    "nombre": "Lente de seguridad Cherokee de mica clara antirrayaduras",
+    "modelo": "DAC-PP-012",
+    "marca": "Cherokee",
+    "descripcion": "Lente de seguridad Cherokee con armazón negro y mica clara antirrayaduras.",
+    "familia": "proteccion-personal",
+    "necesidades": [
+      "empresa",
+      "gobierno"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Armazón",
+        "valor": "Negro"
+      },
+      {
+        "etiqueta": "Mica",
+        "valor": "Clara, antirrayaduras"
+      },
+      {
+        "etiqueta": "Protección",
+        "valor": "Visual"
+      }
+    ],
+    "foto": "21e5a1c5c6d335fef1df"
+  },
+  {
+    "id": "44Z1dR300be3WAJbXeBU",
+    "nombre": "Respirador 3M 8515 N95 desechable",
+    "modelo": "DAC-PP-013",
+    "marca": "3M",
+    "descripcion": "Respirador desechable 3M 8515 N95, color blanco, para partículas.",
+    "familia": "proteccion-personal",
+    "necesidades": [
+      "empresa",
+      "gobierno"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Clasificación",
+        "valor": "N95"
+      },
+      {
+        "etiqueta": "Uso",
+        "valor": "Desechable, para partículas"
+      },
+      {
+        "etiqueta": "Protección",
+        "valor": "Respiratoria"
+      }
+    ],
+    "foto": "736ffa6b14c544a1b748"
+  },
+  {
+    "id": "DZH47q9Ro8DueAS8i75J",
+    "nombre": "Respirador 3M S-6000 de media cara reutilizable",
+    "modelo": "DAC-PP-014",
+    "marca": "3M",
+    "descripcion": "Respirador 3M S-6000 de media cara, reutilizable, en color gris.",
+    "familia": "proteccion-personal",
+    "necesidades": [
+      "empresa",
+      "gobierno"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Tipo",
+        "valor": "Media cara"
+      },
+      {
+        "etiqueta": "Uso",
+        "valor": "Reutilizable"
+      },
+      {
+        "etiqueta": "Protección",
+        "valor": "Respiratoria"
+      }
+    ],
+    "foto": "d82ba89335e6ce0c01ba"
+  },
+  {
+    "id": "G8tqy0S1wIdwLnTcNBGZ",
+    "nombre": "Respirador 3M 6800 de cara completa reutilizable",
+    "modelo": "DAC-PP-015",
+    "marca": "3M",
+    "descripcion": "Respirador 3M 6800 de cara completa, reutilizable, para doble cartucho.",
+    "familia": "proteccion-personal",
+    "necesidades": [
+      "empresa",
+      "gobierno"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Tipo",
+        "valor": "Cara completa"
+      },
+      {
+        "etiqueta": "Cartuchos",
+        "valor": "Doble cartucho"
+      },
+      {
+        "etiqueta": "Uso",
+        "valor": "Reutilizable"
+      }
+    ],
+    "foto": "3a515e462731dea8c379"
+  },
+  {
+    "id": "1A3j3KmqID4aAbQRLPK2",
+    "nombre": "Cartucho 3M 6001 para vapores orgánicos",
+    "modelo": "DAC-PP-016",
+    "marca": "3M",
+    "descripcion": "Cartucho 3M 6001 para vapores orgánicos, de diseño swept-back, para respiradores reutilizables.",
+    "familia": "proteccion-personal",
+    "necesidades": [
+      "empresa",
+      "gobierno"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Protege contra",
+        "valor": "Vapores orgánicos"
+      },
+      {
+        "etiqueta": "Diseño",
+        "valor": "Swept-back"
+      }
+    ],
+    "foto": "c7907cce7a3bebe0f34d"
+  },
+  {
+    "id": "WKNiXqV4J30A6Xb4SudQ",
+    "nombre": "Overol DuPont Tyvek con capucha y elástico",
+    "modelo": "DAC-PP-017",
+    "marca": "DuPont",
+    "descripcion": "Overol DuPont Tyvek con capucha y elástico, de la línea de protección corporal.",
+    "familia": "proteccion-personal",
+    "necesidades": [
+      "empresa",
+      "gobierno"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Material",
+        "valor": "Tyvek"
+      },
+      {
+        "etiqueta": "Incluye",
+        "valor": "Capucha y elástico"
+      },
+      {
+        "etiqueta": "Protección",
+        "valor": "Corporal"
+      }
+    ],
+    "foto": "14eba158b9897bf798a2"
+  },
+  {
+    "id": "IzLJLOhIOwPRfZTiszaQ",
+    "nombre": "Chaleco tipo rescatista con cinta reflejante y 4 bolsas",
+    "modelo": "DAC-PP-018",
+    "marca": null,
+    "descripcion": "Chaleco tipo rescatista con cinta reflejante y cuatro bolsas al frente.",
+    "familia": "proteccion-personal",
+    "necesidades": [
+      "empresa",
+      "gobierno"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Visibilidad",
+        "valor": "Cinta reflejante"
+      },
+      {
+        "etiqueta": "Bolsas",
+        "valor": "Cuatro al frente"
+      },
+      {
+        "etiqueta": "Protección",
+        "valor": "Corporal"
+      }
+    ],
+    "foto": "dc2b985953f94939486e"
+  },
+  {
+    "id": "HVuMj7VzQkIVI7skCXCE",
+    "nombre": "Chamarra Tingley Bomber II de poliéster",
+    "modelo": "DAC-PP-019",
+    "marca": "Tingley",
+    "descripcion": "Chamarra Tingley Bomber II de poliéster naranja con nylon negro.",
+    "familia": "proteccion-personal",
+    "necesidades": [
+      "empresa",
+      "gobierno"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Material",
+        "valor": "Poliéster y nylon"
+      },
+      {
+        "etiqueta": "Color",
+        "valor": "Naranja con negro"
+      },
+      {
+        "etiqueta": "Protección",
+        "valor": "Corporal"
+      }
+    ],
+    "foto": "d68b051f61722b48c476"
+  },
+  {
+    "id": "wmZyOHXRRnekMRhXaT9E",
+    "nombre": "Mandil de carnaza de 60 × 90 cm",
+    "modelo": "DAC-PP-020",
+    "marca": null,
+    "descripcion": "Mandil de carnaza de 60 × 90 cm, de la línea de protección corporal.",
+    "familia": "proteccion-personal",
+    "necesidades": [
+      "empresa",
+      "gobierno"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Material",
+        "valor": "Carnaza"
+      },
+      {
+        "etiqueta": "Medidas",
+        "valor": "60 × 90 cm"
+      },
+      {
+        "etiqueta": "Protección",
+        "valor": "Corporal"
+      }
+    ],
+    "foto": "5b0025f97a089d2bd9ac"
+  },
+  {
+    "id": "ZhYCIobFiSZcJ2LLQLPo",
+    "nombre": "Arnés Altitude de cuerpo completo con anillo D en espalda",
+    "modelo": "DAC-PP-021",
+    "marca": "Altitude",
+    "descripcion": "Arnés Altitude de cuerpo completo con ajuste tipo cinturón y anillo D en la espalda, para trabajos en alturas.",
+    "familia": "proteccion-personal",
+    "necesidades": [
+      "empresa",
+      "gobierno"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Tipo",
+        "valor": "Cuerpo completo"
+      },
+      {
+        "etiqueta": "Ajuste",
+        "valor": "Tipo cinturón"
+      },
+      {
+        "etiqueta": "Anillos D",
+        "valor": "Espalda"
+      },
+      {
+        "etiqueta": "Protección",
+        "valor": "Trabajo en alturas"
+      }
+    ],
+    "foto": "d772a29dbdd22f0c98b6"
+  },
+  {
+    "id": "7KK36l1ptpE3GlNmwROb",
+    "nombre": "Arnés Altitude de cuerpo completo con anillos D en espalda, cintura y pecho",
+    "modelo": "DAC-PP-022",
+    "marca": "Altitude",
+    "descripcion": "Arnés Altitude de cuerpo completo con ajuste tipo cinturón y anillos D en la espalda, la cintura y el pecho, para trabajos en alturas.",
+    "familia": "proteccion-personal",
+    "necesidades": [
+      "empresa",
+      "gobierno"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Tipo",
+        "valor": "Cuerpo completo"
+      },
+      {
+        "etiqueta": "Ajuste",
+        "valor": "Tipo cinturón"
+      },
+      {
+        "etiqueta": "Anillos D",
+        "valor": "Espalda, cintura y pecho"
+      },
+      {
+        "etiqueta": "Protección",
+        "valor": "Trabajo en alturas"
+      }
+    ],
+    "foto": "c74858f4f4f467e5d582"
+  },
+  {
+    "id": "LEdxDbqh2XoDPJxVuIpT",
+    "nombre": "Ensamble de cinta de posicionamiento en barra de refuerzo de 14 in",
+    "modelo": "DAC-PP-023",
+    "marca": null,
+    "descripcion": "Ensamble de cinta para posicionamiento en barra de refuerzo de 14 pulgadas (36 cm), con gancho de seguridad grande deslizable.",
+    "familia": "proteccion-personal",
+    "necesidades": [
+      "empresa",
+      "gobierno"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Longitud",
+        "valor": "14 in (36 cm)"
+      },
+      {
+        "etiqueta": "Gancho",
+        "valor": "De seguridad grande, deslizable"
+      },
+      {
+        "etiqueta": "Protección",
+        "valor": "Trabajo en alturas"
+      }
+    ],
+    "foto": "fee685886ce1f3195661"
+  },
+  {
+    "id": "t8qmyPckw1wq1WggqZFV",
+    "nombre": "Línea de posicionamiento Altitude para superficie vertical",
+    "modelo": "DAC-PP-024",
+    "marca": "Altitude",
+    "descripcion": "Línea de posicionamiento Altitude para trabajos en superficie vertical, con gancho de anclaje y ganchos en los extremos.",
+    "familia": "proteccion-personal",
+    "necesidades": [
+      "empresa",
+      "gobierno"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Uso",
+        "valor": "Trabajo en superficie vertical"
+      },
+      {
+        "etiqueta": "Ganchos",
+        "valor": "De anclaje y en los extremos"
+      },
+      {
+        "etiqueta": "Protección",
+        "valor": "Trabajo en alturas"
+      }
+    ],
+    "foto": "335d707f062eebd016df"
+  },
+  {
+    "id": "5FCuG3Hpmh6xqLQhONpx",
+    "nombre": "Sensor perimetral por fibra óptica de 8 zonas, hasta 800 m",
+    "modelo": "DAC-SP-001",
+    "marca": null,
+    "descripcion": "Sensor de seguridad perimetral por fibra óptica para detección de intrusos, que monitorea hasta ocho fibras de detección (zonas). Cada fibra de detección puede tener hasta 800 metros de longitud. Las luces del frente muestran el estado de cada zona: verde constante en operación normal y rojo durante un intento de intrusión o si la fibra se corta, lo que da aviso instantáneo de un acceso físico no autorizado.",
+    "familia": "perimetral",
+    "necesidades": [
+      "empresa",
+      "gobierno"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Zonas",
+        "valor": "Hasta 8"
+      },
+      {
+        "etiqueta": "Longitud por zona",
+        "valor": "Hasta 800 m"
+      },
+      {
+        "etiqueta": "Tecnología",
+        "valor": "Fibra óptica"
+      },
+      {
+        "etiqueta": "Indicadores",
+        "valor": "Luces por zona: normal, alarma y falla"
+      }
+    ],
+    "foto": "68f1c946f201c1f22288"
+  },
+  {
+    "id": "czh0a4jVDos54NCf9Rsh",
+    "nombre": "Sensor perimetral por fibra óptica de hasta 25 zonas, hasta 800 m",
+    "modelo": "DAC-SP-002",
+    "marca": null,
+    "descripcion": "Sensor de seguridad perimetral por fibra óptica para detección de intrusos, con unidades de procesamiento de alarmas en bastidor para hasta 25 zonas. Cada fibra de detección puede tener hasta 800 metros de longitud. Las luces del frente muestran el estado de cada zona: verde constante en operación normal y rojo durante un intento de intrusión o si la fibra se corta, lo que da aviso instantáneo de un acceso físico no autorizado.",
+    "familia": "perimetral",
+    "necesidades": [
+      "empresa",
+      "gobierno"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Zonas",
+        "valor": "Hasta 25"
+      },
+      {
+        "etiqueta": "Longitud por zona",
+        "valor": "Hasta 800 m"
+      },
+      {
+        "etiqueta": "Tecnología",
+        "valor": "Fibra óptica"
+      },
+      {
+        "etiqueta": "Procesamiento",
+        "valor": "Unidades de procesamiento de alarmas en bastidor"
+      }
+    ],
+    "foto": "e64a9c035c855807815e"
+  },
+  {
+    "id": "6M7qv9mAP9zZDJYZDvLW",
+    "nombre": "Detector perimetral de largo alcance, 50 × 100 m",
+    "modelo": "DAC-SP-003",
+    "marca": null,
+    "descripcion": "Detector que ofrece una detección muy precisa de intrusos y objetos en movimiento en un rango de 50 × 100 m, sin dejar espacios desprotegidos y con la misma resolución en el área cercana y en la lejana. Reconoce el tamaño, la velocidad y la distancia del objeto, permite detección vertical u horizontal a la medida y tiene una cámara de asistencia incorporada para facilitar la instalación y verificar eventos. Se complementa con CCTV.",
+    "familia": "perimetral",
+    "necesidades": [
+      "empresa",
+      "gobierno"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Alcance",
+        "valor": "50 × 100 m"
+      },
+      {
+        "etiqueta": "Zonas",
+        "valor": "Hasta 8, con configuración independiente"
+      },
+      {
+        "etiqueta": "Reconoce",
+        "valor": "Tamaño, velocidad y distancia del objeto"
+      },
+      {
+        "etiqueta": "Cámara",
+        "valor": "De asistencia, incorporada"
+      },
+      {
+        "etiqueta": "Detección",
+        "valor": "Vertical u horizontal"
+      }
+    ],
+    "foto": "d42c95985a9bc044e660"
+  },
+  {
+    "id": "gdmRCA4fmXOWYqT4eUT1",
+    "nombre": "Detector perimetral inteligente de 30 × 20 m",
+    "modelo": "DAC-SP-004",
+    "marca": null,
+    "descripcion": "Detector con un alcance de 30 × 20 metros (largo por ancho), ideal para zonas pequeñas y medianas. Su sistema de detección inteligente usa datos del entorno, como la temperatura y la iluminación, para ajustar automáticamente la sensibilidad.",
+    "familia": "perimetral",
+    "necesidades": [
+      "empresa",
+      "comercio",
+      "condominios",
+      "gobierno"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Alcance",
+        "valor": "30 × 20 m"
+      },
+      {
+        "etiqueta": "Sensibilidad",
+        "valor": "Ajuste automático según temperatura e iluminación"
+      },
+      {
+        "etiqueta": "Uso",
+        "valor": "Zonas pequeñas y medianas"
+      }
+    ],
+    "foto": "c54715f187f37f6038ef"
+  },
+  {
+    "id": "bjAINnu0AxwP6prjV8Tz",
+    "nombre": "Detector de movimiento perimetral de largo alcance, 50 × 30 m",
+    "modelo": "DAC-SP-005",
+    "marca": null,
+    "descripcion": "Detector de movimiento perimetral de largo alcance, de 50 × 30 m, con función antienmascaramiento y antirrotación.",
+    "familia": "perimetral",
+    "necesidades": [
+      "empresa",
+      "gobierno"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Alcance",
+        "valor": "50 × 30 m"
+      },
+      {
+        "etiqueta": "Protección",
+        "valor": "Antienmascaramiento y antirrotación"
+      }
+    ],
+    "foto": "8c78f69982fae18554e2"
+  },
+  {
+    "id": "CWsnWiVkW44U2lBiKRYL",
+    "nombre": "Grabador de video móvil para vehículos",
+    "modelo": "DAC-UM-001",
+    "marca": null,
+    "descripcion": "Grabador de video para vehículos que permite ver el video en tiempo real, con servicio de datos de un plan móvil, y grabar localmente en tarjeta de memoria o disco duro. Forma parte de la línea de video móvil de DAC para vehículos, con seguimiento y rastreo de rutas por GPS integrado con Google Maps, mapa de rutas realizadas y reporte de consumo de combustible (requiere accesorio).",
+    "familia": "unidades-moviles",
+    "necesidades": [
+      "empresa",
+      "gobierno"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Grabación",
+        "valor": "Tarjeta de memoria o disco duro"
+      },
+      {
+        "etiqueta": "Video en tiempo real",
+        "valor": "Requiere servicio de datos móviles"
+      },
+      {
+        "etiqueta": "Uso",
+        "valor": "Vehículos y flotillas"
+      }
+    ],
+    "foto": "e3bfeb4aa4567928f3bc"
+  },
+  {
+    "id": "08SCpWzjnhDTC0Xax59J",
+    "nombre": "Cámara exterior para vehículos",
+    "modelo": "DAC-UM-002",
+    "marca": null,
+    "descripcion": "Cámara exterior diseñada para distintas opciones de montaje en vehículos, que se integra con el grabador de video móvil. Forma parte de la línea de video móvil de DAC para vehículos, con seguimiento y rastreo de rutas por GPS integrado con Google Maps, mapa de rutas realizadas y reporte de consumo de combustible (requiere accesorio).",
+    "familia": "unidades-moviles",
+    "necesidades": [
+      "empresa",
+      "gobierno"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Ubicación",
+        "valor": "Exterior del vehículo"
+      },
+      {
+        "etiqueta": "Se integra con",
+        "valor": "Grabador de video móvil"
+      }
+    ],
+    "foto": "e08a566cb1db4f13aa64"
+  },
+  {
+    "id": "bxH3fxAyXUSg5E1UCQQp",
+    "nombre": "Cámara interior para vehículos",
+    "modelo": "DAC-UM-003",
+    "marca": null,
+    "descripcion": "Cámara interior diseñada para distintas opciones de montaje en vehículos, que se integra con el grabador de video móvil. Forma parte de la línea de video móvil de DAC para vehículos, con seguimiento y rastreo de rutas por GPS integrado con Google Maps, mapa de rutas realizadas y reporte de consumo de combustible (requiere accesorio).",
+    "familia": "unidades-moviles",
+    "necesidades": [
+      "empresa",
+      "gobierno"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Ubicación",
+        "valor": "Interior del vehículo"
+      },
+      {
+        "etiqueta": "Se integra con",
+        "valor": "Grabador de video móvil"
+      }
+    ],
+    "foto": "71ffd8de9534b0dd9762"
+  },
+  {
+    "id": "ba3TtmAHSsoS0piC0QS3",
+    "nombre": "Módulo GPS para vehículos",
+    "modelo": "DAC-UM-004",
+    "marca": null,
+    "descripcion": "Módulo GPS para el seguimiento y rastreo de rutas, integrado con Google Maps. Permite consultar el mapa de las rutas realizadas y, con el accesorio correspondiente, obtener el reporte de consumo de combustible.",
+    "familia": "unidades-moviles",
+    "necesidades": [
+      "empresa",
+      "gobierno"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Rastreo",
+        "valor": "GPS integrado con Google Maps"
+      },
+      {
+        "etiqueta": "Reportes",
+        "valor": "Mapa de rutas realizadas"
+      },
+      {
+        "etiqueta": "Combustible",
+        "valor": "Reporte de consumo (requiere accesorio)"
+      }
+    ],
+    "foto": "0be7211fe0ae87c45c5d"
+  },
+  {
+    "id": "Z6MNhtpZWQ4SKrW9TQcY",
+    "nombre": "Cámara MOBOTIX M16 AllroundDual",
+    "modelo": "DAC-VV-001",
+    "marca": "MOBOTIX",
+    "descripcion": "Cámara de diseño modular con dos sensores de imagen intercambiables para uso diurno, nocturno y térmico. Incluye memoria flash, micrófono, altavoz y sensor de movimiento PIR, con módulos de funciones opcionales, en una carcasa resistente a la intemperie con controles de ciberseguridad integrados.\nCombina el códec MxPEG+, desarrollado para aplicaciones de seguridad, con el estándar H.264, y es compatible con ONVIF. Los módulos de sensor se cambian sin desmontar la cámara.",
+    "familia": "videovigilancia",
+    "necesidades": [
+      "empresa",
+      "gobierno",
+      "comercio",
+      "condominios"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Sensores",
+        "valor": "Dos, intercambiables: día, noche o térmico"
+      },
+      {
+        "etiqueta": "Protección",
+        "valor": "IP66, para exterior"
+      },
+      {
+        "etiqueta": "Video",
+        "valor": "MxPEG+ y H.264, compatible con ONVIF"
+      },
+      {
+        "etiqueta": "Fabricación",
+        "valor": "Alemania"
+      },
+      {
+        "etiqueta": "Tiempo medio entre fallos",
+        "valor": "80 000 horas (más de 9 años)"
+      },
+      {
+        "etiqueta": "Software de video",
+        "valor": "VMS y análisis de video sin costo de licencia"
+      }
+    ],
+    "foto": "1cbb9095ac2b89cd20e9"
+  },
+  {
+    "id": "ZJknPHTTvrNSj9mhlyJu",
+    "nombre": "Cámara MOBOTIX i26 para interiores, 180°",
+    "modelo": "DAC-VV-002",
+    "marca": "MOBOTIX",
+    "descripcion": "Variante discreta para interiores, con instalación en pared o en techo. Gracias a su ángulo de visión horizontal de hasta 180° y a una carcasa ligeramente alineada hacia abajo, ofrece imágenes generales de alta resolución de eventos completos.",
+    "familia": "videovigilancia",
+    "necesidades": [
+      "comercio",
+      "empresa",
+      "escuelas",
+      "gobierno"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Lente",
+        "valor": "Una, de 180° a 15°"
+      },
+      {
+        "etiqueta": "Uso",
+        "valor": "Día o noche"
+      },
+      {
+        "etiqueta": "Montaje",
+        "valor": "Pared"
+      },
+      {
+        "etiqueta": "Opciones de montaje",
+        "valor": "Kit de instalación en techo o kit de superficie"
+      }
+    ],
+    "foto": "b636ad0b77027d5e7372"
+  },
+  {
+    "id": "0s9KgZpYn266FWMgRqVN",
+    "nombre": "Cámara MOBOTIX c26 hemisférica de 360° para interiores",
+    "modelo": "DAC-VV-003",
+    "marca": "MOBOTIX",
+    "descripcion": "Cámara de instalación rápida en falsos techos. Con un diámetro de solo 12 centímetros y un peso aproximado de 200 gramos, es el más pequeño y ligero de los sistemas completos de video hemisféricos de la marca. Está especialmente indicada para comercios: puede almacenar los movimientos de los clientes en mapas de calor.",
+    "familia": "videovigilancia",
+    "necesidades": [
+      "comercio",
+      "empresa",
+      "escuelas"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Lente",
+        "valor": "Una, de 180° a 15°"
+      },
+      {
+        "etiqueta": "Uso",
+        "valor": "Día o noche"
+      },
+      {
+        "etiqueta": "Montaje",
+        "valor": "Techo o esquina"
+      },
+      {
+        "etiqueta": "Diámetro",
+        "valor": "12 cm"
+      },
+      {
+        "etiqueta": "Peso",
+        "valor": "Aproximadamente 200 g"
+      },
+      {
+        "etiqueta": "Opciones de montaje",
+        "valor": "Kit de instalación en techo o montaje de esquina"
+      }
+    ],
+    "foto": "25ed6a05419cd7296283"
+  },
+  {
+    "id": "r3C7hqVFZ5frTzYfAEdd",
+    "nombre": "Cámara MOBOTIX p26 para interiores con inclinación y giro",
+    "modelo": "DAC-VV-004",
+    "marca": "MOBOTIX",
+    "descripcion": "Gracias a la función manual de inclinación y giro, la lente se ajusta de forma sencilla y precisa al área que se va a vigilar. Está equipada con una lente gran angular: instalada en una esquina del techo puede vigilar toda la sala en alta resolución.",
+    "familia": "videovigilancia",
+    "necesidades": [
+      "comercio",
+      "empresa",
+      "escuelas",
+      "gobierno"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Lente",
+        "valor": "Una, de 180° a 15°"
+      },
+      {
+        "etiqueta": "Uso",
+        "valor": "Día o noche"
+      },
+      {
+        "etiqueta": "Montaje",
+        "valor": "Techo o pared"
+      },
+      {
+        "etiqueta": "Opciones de montaje",
+        "valor": "Kit de instalación en techo"
+      }
+    ],
+    "foto": "50158fa6b6686309d554"
+  },
+  {
+    "id": "NZlSPP2Pm81lh4fBGmD9",
+    "nombre": "Cámara domo MOBOTIX v26 para interiores",
+    "modelo": "DAC-VV-005",
+    "marca": "MOBOTIX",
+    "descripcion": "Cámara domo disponible en negro o blanco que puede equiparse con seis lentes MOBOTIX HD premium, con ángulos de visión de 103° a 15°. De manera opcional hay un kit de techo con micrófono y altavoz integrados, y un kit antivandálico con anillo de acero inoxidable y domo reforzado.",
+    "familia": "videovigilancia",
+    "necesidades": [
+      "comercio",
+      "empresa",
+      "escuelas",
+      "gobierno"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Lente",
+        "valor": "Una, de 103° a 15°"
+      },
+      {
+        "etiqueta": "Uso",
+        "valor": "Día o noche"
+      },
+      {
+        "etiqueta": "Montaje",
+        "valor": "Techo"
+      },
+      {
+        "etiqueta": "Color",
+        "valor": "Negro o blanco"
+      },
+      {
+        "etiqueta": "Opciones",
+        "valor": "Kit de techo con micrófono y altavoz; kit antivandálico"
+      }
+    ],
+    "foto": "d1b162eafb1a39f3ee7c"
+  },
+  {
+    "id": "MY4dKNpkwwO6izU3CerJ",
+    "nombre": "Cámara térmica MOBOTIX Thermal M16",
+    "modelo": "DAC-VV-006",
+    "marca": "MOBOTIX",
+    "descripcion": "Sistema de video inteligente con sensor de imagen térmica integrado de alto rendimiento, basado en el diseño de la cámara M16. Sus dos lentes adyacentes permiten superponer la imagen térmica y la óptica para localizar con precisión puntos calientes, como un incendio, en una imagen visible.",
+    "familia": "videovigilancia",
+    "necesidades": [
+      "empresa",
+      "gobierno"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Sensores",
+        "valor": "Uno térmico (45°, 25° o 17°) y uno óptico"
+      },
+      {
+        "etiqueta": "Superposición",
+        "valor": "Térmica sobre imagen óptica"
+      },
+      {
+        "etiqueta": "Montaje",
+        "valor": "Pared, techo o mástil"
+      }
+    ],
+    "foto": "aba40e58b4518cf7798c"
+  },
+  {
+    "id": "5ABvN8vPBTMwzwgqXbML",
+    "nombre": "Cámara térmica radiométrica MOBOTIX Thermal TR M16",
+    "modelo": "DAC-VV-007",
+    "marca": "MOBOTIX",
+    "descripcion": "Versión radiométrica de la cámara térmica M16. Además de las funciones térmicas de la marca, tiene un sensor de imagen térmica calibrado que mide la radiación térmica en todo el campo de cobertura, hasta el nivel de cada píxel. Consume menos de 8 watts.",
+    "familia": "videovigilancia",
+    "necesidades": [
+      "empresa",
+      "gobierno"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Sensores",
+        "valor": "Uno térmico (45°, 25° o 17°) y uno óptico"
+      },
+      {
+        "etiqueta": "Medición",
+        "valor": "Radiometría térmica calibrada"
+      },
+      {
+        "etiqueta": "Consumo",
+        "valor": "Menos de 8 W"
+      },
+      {
+        "etiqueta": "Montaje",
+        "valor": "Pared, techo o mástil"
+      }
+    ],
+    "foto": "0c77264affd99258db93"
+  },
+  {
+    "id": "8yetyJleqJSzJIxhR8wJ",
+    "nombre": "Cámara térmica dual MOBOTIX Dual Thermal S16",
+    "modelo": "DAC-VV-008",
+    "marca": "MOBOTIX",
+    "descripcion": "Cámara térmica dual en la que se conectan uno o dos módulos de sensores térmicos, resistentes a la intemperie, al módulo de cámara, que se puede ocultar fácilmente, con cables de sensor de hasta 3 m. Su diseño permite instalarla de forma discreta o de acuerdo con las necesidades especiales de cada cliente.",
+    "familia": "videovigilancia",
+    "necesidades": [
+      "empresa",
+      "gobierno"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Sensores",
+        "valor": "Dos térmicos (45°, 25° o 17°)"
+      },
+      {
+        "etiqueta": "Cable del sensor",
+        "valor": "Hasta 3 m"
+      },
+      {
+        "etiqueta": "Montaje",
+        "valor": "Pared, techo o mástil"
+      }
+    ],
+    "foto": "7ce50779e8688b88824d"
+  },
+  {
+    "id": "Cy504kn24tMopKVklmQu",
+    "nombre": "Cámara térmica dual radiométrica MOBOTIX Dual Thermal TR S16",
+    "modelo": "DAC-VV-009",
+    "marca": "MOBOTIX",
+    "descripcion": "Los valores de temperatura que mide pueden activar automáticamente un evento desde la cámara, como una alarma, una llamada o un contacto de salida, cuando la temperatura sube o baja respecto de un nivel establecido. Todos los ajustes se hacen desde un navegador web, en el firmware de la cámara.",
+    "familia": "videovigilancia",
+    "necesidades": [
+      "empresa",
+      "gobierno"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Sensores",
+        "valor": "Dos térmicos radiométricos (45°, 25° o 17°)"
+      },
+      {
+        "etiqueta": "Eventos",
+        "valor": "Alarma, llamada o contacto de salida por temperatura"
+      },
+      {
+        "etiqueta": "Configuración",
+        "valor": "Desde navegador web"
+      },
+      {
+        "etiqueta": "Montaje",
+        "valor": "Pared, techo o mástil"
+      }
+    ],
+    "foto": "3cfaaa2cf28e447cb2f3"
+  },
+  {
+    "id": "sczMon7qDD8HKUitUKou",
+    "nombre": "Cámara de red tipo bala de dos espectros, térmico y óptico",
+    "modelo": "DAC-VV-010",
+    "marca": null,
+    "descripcion": "Cámara de red con imagen térmica y óptica. Las cámaras con imagen térmica pueden detectar el sobrecalentamiento cuando un componente se desgasta o pierde eficiencia, lo que ayuda a mantener la continuidad de la producción y reduce los costos de mantenimiento manual.",
+    "familia": "videovigilancia",
+    "necesidades": [
+      "empresa",
+      "gobierno"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Tipo",
+        "valor": "Bala"
+      },
+      {
+        "etiqueta": "Espectros",
+        "valor": "Térmico y óptico"
+      },
+      {
+        "etiqueta": "Conexión",
+        "valor": "Red"
+      }
+    ],
+    "foto": "e554a7c9aa67155b3163"
+  },
+  {
+    "id": "OE28Vd76KxRsYUmpVY7A",
+    "nombre": "Cámara de red tipo torreta de dos espectros, térmico y óptico",
+    "modelo": "DAC-VV-011",
+    "marca": null,
+    "descripcion": "Cámara de red tipo torreta con imagen térmica y óptica. Las cámaras con imagen térmica pueden detectar el sobrecalentamiento cuando un componente se desgasta o pierde eficiencia, lo que ayuda a mantener la continuidad de la producción y reduce los costos de mantenimiento manual.",
+    "familia": "videovigilancia",
+    "necesidades": [
+      "empresa",
+      "gobierno"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Tipo",
+        "valor": "Torreta"
+      },
+      {
+        "etiqueta": "Espectros",
+        "valor": "Térmico y óptico"
+      },
+      {
+        "etiqueta": "Conexión",
+        "valor": "Red"
+      }
+    ],
+    "foto": "c0e2b49ed370ef0e993c"
+  },
+  {
+    "id": "SHRRGO1DxO8BfVUQCDQn",
+    "nombre": "Cámara de red térmica tipo bala anticorrosión",
+    "modelo": "DAC-VV-012",
+    "marca": null,
+    "descripcion": "Cámara termográfica de red, anticorrosión. Las cámaras termográficas soportan entornos difíciles y detectan fugas, corrosión, obstrucciones y otros defectos en una tubería, lo que evita daños a los trabajadores y al medio ambiente y reduce el tiempo de inactividad.",
+    "familia": "videovigilancia",
+    "necesidades": [
+      "empresa",
+      "gobierno"
+    ],
+    "caracteristicas": [
+      {
+        "etiqueta": "Tipo",
+        "valor": "Bala"
+      },
+      {
+        "etiqueta": "Imagen",
+        "valor": "Termográfica"
+      },
+      {
+        "etiqueta": "Carcasa",
+        "valor": "Anticorrosión"
+      },
+      {
+        "etiqueta": "Conexión",
+        "valor": "Red"
+      }
+    ],
+    "foto": "d2c464e8ee688a6f9ba6"
+  }
+]

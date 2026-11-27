@@ -1,0 +1,13 @@
+rules_version = '2';
+
+// Constitución P2 · RS-11 · RS-17 v1.1
+// Sin carga ni descarga directa desde ningún navegador. Las fotografías y fichas entran solo por la
+// función de archivos (firma de bytes, regeneración, inspección de PDF) y el sitio público las sirve
+// ya copiadas en su construcción, desde Hosting.
+service firebase.storage {
+  match /b/{cubeta}/o {
+    match /{objeto=**} {
+      allow read, write: if false;
+    }
+  }
+}

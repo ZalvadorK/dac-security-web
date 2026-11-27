@@ -1,0 +1,14 @@
+{
+  "projects": {
+    "default": "<id-de-su-proyecto-de-firebase>"
+  },
+  "targets": {
+    "<id-de-su-proyecto-de-firebase>": {
+      "hosting": {
+        "zime-faki-28": [
+          "<id-de-su-sitio-de-hosting>"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,352 @@
+---
+import Base from '../layouts/Base.astro';
+import Seccion from '../components/Seccion.astro';
+import Migas from '../components/Migas.astro';
+import BotonWhatsApp from '../components/BotonWhatsApp.astro';
+import FotoProducto from '../components/FotoProducto.astro';
+import { veloNecesidadesSitio } from '../data/necesidades';
+import { veloEnlaceMensaje } from '../data/sitio';
+import { veloFamiliasConProductos, veloFichas, veloPaquetes } from '../lib/contenido';
+
+/*
+ * PANT-12 · Asistente «¿Qué sistema necesito?» (CR-0001).
+ *
+ * Cuatro preguntas con opciones cerradas (P4: nada se teclea). La recomendación se calcula EN EL
+ * NAVEGADOR con los paquetes y productos publicados; no se envía ni se guarda nada (RS-12). Las
+ * respuestas solo salen si el visitante decide mandar el mensaje de WhatsApp que se arma con ellas.
+ * La dirección guarda las respuestas (?tipo=&temas=&tamano=&monitoreo=) para poder compartir el resultado.
+ *
+ * Estados: inicial (preguntas) · incompleto (aviso del dato que falta) · con resultado · resultado
+ * parcial (sin paquete exacto: productos y guía) · sin JavaScript (enlaces a guías y WhatsApp) ·
+ * vacío (sin catálogo publicado: solo WhatsApp).
+ */
+const temas = [
+  { id: 'robo', nombre: 'Robo o intrusión', familia: 'alarma-intrusion', extra: 'Niebla de seguridad y botón de pánico' },
+  { id: 'video', nombre: 'Ver lo que pasa con cámaras', familia: 'videovigilancia', extra: 'Redes y enlaces inalámbricos' },
+  { id: 'accesos', nombre: 'Controlar quién entra', familia: 'control-acceso', extra: '' },
+  { id: 'incendio', nombre: 'Incendio y protección civil', familia: 'incendios', extra: 'Alertamiento sísmico' },
+  { id: 'perimetro', nombre: 'Bardas y perímetro', familia: 'perimetral', extra: '' },
+  { id: 'flotilla', nombre: 'Vehículos o flotilla', familia: 'unidades-moviles', extra: 'Radiocomunicación' },
+  { id: 'personal', nombre: 'Equipo de protección para el personal', familia: 'proteccion-personal', extra: '' },
+].filter((t) => veloFamiliasConProductos.some((f) => f.id === t.familia));
+const tamanos = [
+  { id: 'pequeno', nombre: 'Pequeño', texto: 'Casa, departamento o local' },
+  { id: 'mediano', nombre: 'Mediano', texto: 'Oficina, comercio grande o escuela' },
+  { id: 'grande', nombre: 'Grande', texto: 'Nave, planta, plantel o conjunto' },
+];
+const monitoreo = [
+  { id: 'si', nombre: 'Sí, que alguien vigile las 24 horas' },
+  { id: 'nose', nombre: 'No lo sé, quiero que me expliquen' },
+  { id: 'no', nombre: 'No, con que me avise a mí basta' },
+];
+---
+
+<Base
+  titulo="¿Qué sistema de seguridad necesito?"
+  descripcion="Responda cuatro preguntas y le recomendamos el sistema de seguridad para su casa, negocio, empresa o institución. Sin registrarse y sin dar datos personales."
+>
+  <Seccion fondo="noche" espacio="md" claseInterna="flex flex-col gap-5">
+    <Migas ruta={[{ etiqueta: 'Inicio', href: '/' }, { etiqueta: '¿Qué sistema necesito?' }]} />
+    <h1 class="titular-pagina m-0">¿Qué sistema necesito?</h1>
+    <p class="m-0 max-w-[760px] text-[clamp(17px,1.5vw,20px)] leading-relaxed text-hielo-2">
+      Cuatro preguntas y le mostramos qué le conviene. No le pedimos nombre ni teléfono: si quiere cotizar, usted envía
+      el resultado por WhatsApp.
+    </p>
+  </Seccion>
+
+  <Seccion espacio="lg" claseInterna="flex flex-col gap-10">
+    {
+      veloFichas.length === 0 ? (
+        <div class="flex flex-col gap-4 border border-borde bg-papel p-8" role="status">
+          <p class="m-0 text-base">Estamos actualizando el catálogo. Cuéntenos su caso por WhatsApp.</p>
+          <div><BotonWhatsApp evento="clic-whatsapp-asistente-vacio" mensaje="Hola, quiero saber qué sistema de seguridad necesito." /></div>
+        </div>
+      ) : (
+        <>
+          <noscript>
+            <p class="m-0 border-l-4 border-azul bg-papel px-5 py-4 text-[15px]">
+              Para ver la recomendación necesita JavaScript. También puede leer nuestras <a href="/guias">guías por tipo de inmueble</a>.
+            </p>
+          </noscript>
+
+          <form id="asistente" class="flex max-w-[880px] flex-col gap-10" novalidate aria-describedby="asistente-ayuda">
+            <p id="asistente-ayuda" class="m-0 text-[15px] text-gris">Las cuatro preguntas son obligatorias. En la segunda puede elegir varias opciones.</p>
+
+            <fieldset class="m-0 flex flex-col gap-4 border-0 p-0" data-pregunta="tipo">
+              <legend class="mb-3 p-0 font-serif text-[clamp(24px,2.4vw,30px)] font-medium">1. ¿Qué quiere proteger?</legend>
+              <div class="grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-3">
+                {veloNecesidadesSitio.map((n) => (
+                  <label class="opcion">
+                    <input type="radio" name="tipo" value={n.id} />
+                    <span class="flex flex-col gap-1"><span class="font-semibold">{n.nombre}</span><span class="text-[14px] text-gris">{n.texto}</span></span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset class="m-0 flex flex-col gap-4 border-0 p-0" data-pregunta="temas">
+              <legend class="mb-3 p-0 font-serif text-[clamp(24px,2.4vw,30px)] font-medium">2. ¿Qué le preocupa? <span class="text-[17px] text-gris">(una o varias)</span></legend>
+              <div class="grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-3">
+                {temas.map((t) => (
+                  <label class="opcion">
+                    <input type="checkbox" name="temas" value={t.id} data-familia={t.familia} data-extra={t.extra} data-nombre={t.nombre} />
+                    <span class="font-semibold">{t.nombre}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset class="m-0 flex flex-col gap-4 border-0 p-0" data-pregunta="tamano">
+              <legend class="mb-3 p-0 font-serif text-[clamp(24px,2.4vw,30px)] font-medium">3. ¿De qué tamaño es el lugar?</legend>
+              <div class="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-3">
+                {tamanos.map((t) => (
+                  <label class="opcion">
+                    <input type="radio" name="tamano" value={t.id} data-nombre={t.nombre} />
+                    <span class="flex flex-col gap-1"><span class="font-semibold">{t.nombre}</span><span class="text-[14px] text-gris">{t.texto}</span></span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset class="m-0 flex flex-col gap-4 border-0 p-0" data-pregunta="monitoreo">
+              <legend class="mb-3 p-0 font-serif text-[clamp(24px,2.4vw,30px)] font-medium">4. ¿Le interesa el monitoreo 24/7?</legend>
+              <div class="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-3">
+                {monitoreo.map((m) => (
+                  <label class="opcion">
+                    <input type="radio" name="monitoreo" value={m.id} data-nombre={m.nombre} />
+                    <span class="font-semibold">{m.nombre}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <div class="flex flex-col gap-3">
+              <p id="asistente-falta" class="m-0 text-[15px] font-semibold text-[#a3261a]" role="alert" hidden></p>
+              <div class="flex flex-wrap gap-3">
+                <button type="submit" class="btn btn-solido">Ver mi recomendación</button>
+                <button type="reset" class="btn btn-borde">Empezar de nuevo</button>
+              </div>
+            </div>
+          </form>
+
+          <section id="resultado" hidden tabindex="-1" aria-labelledby="resultado-titulo" class="flex flex-col gap-8 border-t-2 border-azul pt-8">
+            <div class="flex flex-col gap-3">
+              <p class="etiqueta m-0 text-azul">Su recomendación</p>
+              <h2 id="resultado-titulo" class="titular-seccion m-0"></h2>
+              <p id="resultado-resumen" class="m-0 max-w-[760px] text-[17px] leading-relaxed text-tinta-2"></p>
+            </div>
+
+            <div id="resultado-paquetes-bloque" class="flex flex-col gap-4">
+              <h3 class="m-0 font-serif text-[26px] font-medium">Paquetes que le recomendamos</h3>
+              <ul class="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-4 p-0" id="resultado-paquetes">
+                {veloPaquetes.map((q) => (
+                  <li hidden class="flex" data-paquete data-familias={q.familias.join(' ')} data-necesidades={q.necesidades.join(' ')} data-nombre={q.nombre.toLowerCase()}>
+                    <a href={`/paquetes/${q.slug}`} class="flex w-full flex-col border border-borde bg-papel text-tinta no-underline hover:border-azul">
+                      <div class="grid h-[120px] grid-cols-3 gap-px border-b border-borde bg-borde">
+                        {q.fichas.slice(0, 3).map((f) => <FotoProducto foto={f.foto} alt={f.nombre} clase="h-full" />)}
+                      </div>
+                      <span class="flex grow flex-col gap-2 p-5">
+                        <span class="font-serif text-[22px] leading-[1.2]">{q.nombre}</span>
+                        <span class="text-[14px] text-gris">{q.fichas.length} productos</span>
+                        <span class="mt-auto text-[15px] font-semibold text-azul">Ver paquete →</span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="flex flex-col gap-4">
+              <h3 class="m-0 font-serif text-[26px] font-medium">Productos que pueden servirle</h3>
+              <ul class="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-3 p-0" id="resultado-productos">
+                {veloFichas.map((f) => (
+                  <li hidden class="flex" data-ficha data-familia={f.familia} data-necesidades={f.necesidades.join(' ')}>
+                    <a href={`/catalogo/${f.slug}`} class="flex w-full items-center gap-3 border border-borde bg-papel p-3 text-tinta no-underline hover:border-azul">
+                      <FotoProducto foto={f.foto} alt={f.nombre} clase="h-16 w-16 shrink-0" />
+                      <span class="flex flex-col gap-0.5"><span class="text-[15px] font-semibold leading-snug">{f.nombre}</span><span class="text-[13px] text-gris">{f.familiaNombre}</span></span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <a id="resultado-catalogo" href="/catalogo" class="flex min-h-11 items-center text-base font-semibold text-azul">Ver todos en el catálogo →</a>
+            </div>
+
+            <p id="resultado-extra" hidden class="m-0 border-l-4 border-azul bg-papel px-5 py-4 text-[15px] leading-relaxed"></p>
+
+            <div class="flex flex-col gap-4 border border-borde bg-papel p-6">
+              <p class="m-0 text-[16px] leading-relaxed">
+                Envíenos su resultado y le preparamos una cotización personal. El mensaje ya lleva sus respuestas; puede
+                revisarlo antes de enviarlo.
+              </p>
+              <div class="flex flex-wrap gap-3">
+                <a id="resultado-whatsapp" href={veloEnlaceMensaje()} data-base={veloEnlaceMensaje()} class="btn btn-wa" rel="noopener" data-evento="clic-whatsapp-asistente">Enviar por WhatsApp</a>
+                <a id="resultado-guia" href="/guias" class="btn btn-borde">Leer la guía</a>
+              </div>
+            </div>
+          </section>
+        </>
+      )
+    }
+  </Seccion>
+</Base>
+
+<style is:global>
+  .opcion {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-height: 56px;
+    padding: 14px 16px;
+    border: 1px solid var(--color-trazo);
+    background: #fff;
+    cursor: pointer;
+  }
+  .opcion:hover { border-color: var(--color-azul); }
+  .opcion:has(input:checked) { border-color: var(--color-marino); box-shadow: inset 0 0 0 1px var(--color-marino); background: var(--color-etiqueta); }
+  .opcion input { width: 20px; height: 20px; margin: 2px 0 0; flex-shrink: 0; accent-color: var(--color-marino); }
+  #resultado:not([hidden]) { display: flex; }
+</style>
+
+<script>
+  // Recomendación calculada en el navegador. No se envía ni se guarda nada.
+  const formulario = document.getElementById('asistente') as HTMLFormElement | null;
+  const resultado = document.getElementById('resultado');
+  if (formulario && resultado) {
+    const falta = document.getElementById('asistente-falta')!;
+    const titulo = document.getElementById('resultado-titulo')!;
+    const resumen = document.getElementById('resultado-resumen')!;
+    const extra = document.getElementById('resultado-extra')!;
+    const bloquePaquetes = document.getElementById('resultado-paquetes-bloque')!;
+    const wa = document.getElementById('resultado-whatsapp') as HTMLAnchorElement;
+    const guia = document.getElementById('resultado-guia') as HTMLAnchorElement;
+    const catalogo = document.getElementById('resultado-catalogo') as HTMLAnchorElement;
+    const paquetes = Array.from(resultado.querySelectorAll<HTMLElement>('[data-paquete]'));
+    const PALABRAS_TIPO: Record<string, string[]> = {
+      hogar: ['casa', 'hogar'],
+      comercio: ['negocio', 'comercio', 'tienda'],
+      empresa: ['industria', 'empresa', 'oficinas', 'flotilla', 'alturas'],
+      gobierno: ['oficinas', 'gobierno'],
+      escuelas: ['escuela'],
+      condominios: ['condominio', 'estacionamiento'],
+    };
+    const fichas = Array.from(resultado.querySelectorAll<HTMLElement>('[data-ficha]'));
+    const nombresTipo: Record<string, string> = {};
+    formulario.querySelectorAll<HTMLInputElement>('input[name="tipo"]').forEach((i) => {
+      nombresTipo[i.value] = i.closest('label')?.querySelector('.font-semibold')?.textContent ?? i.value;
+    });
+
+    const leer = () => {
+      const datos = new FormData(formulario);
+      const temas = Array.from(formulario.querySelectorAll<HTMLInputElement>('input[name="temas"]:checked'));
+      return {
+        tipo: String(datos.get('tipo') ?? ''),
+        temas,
+        tamano: formulario.querySelector<HTMLInputElement>('input[name="tamano"]:checked'),
+        monitoreo: formulario.querySelector<HTMLInputElement>('input[name="monitoreo"]:checked'),
+      };
+    };
+
+    function mostrar(enfocar: boolean) {
+      const r = leer();
+      const faltantes: string[] = [];
+      if (!r.tipo) faltantes.push('qué quiere proteger');
+      if (r.temas.length === 0) faltantes.push('qué le preocupa');
+      if (!r.tamano) faltantes.push('el tamaño');
+      if (!r.monitoreo) faltantes.push('el monitoreo');
+      if (faltantes.length) {
+        falta.textContent = `Falta responder: ${faltantes.join(', ')}.`;
+        falta.hidden = false;
+        resultado!.hidden = true;
+        const primera = formulario!.querySelector<HTMLElement>(`[data-pregunta="${!r.tipo ? 'tipo' : r.temas.length === 0 ? 'temas' : !r.tamano ? 'tamano' : 'monitoreo'}"] input`);
+        if (enfocar) primera?.focus();
+        return;
+      }
+      falta.hidden = true;
+      const familias = r.temas.map((t) => t.dataset.familia ?? '');
+      const tipoNombre = nombresTipo[r.tipo] ?? r.tipo;
+
+      // Paquetes: se puntúa cuánto de lo pedido cubre cada uno y se descartan los que traen más de lo que no se pidió.
+      const puntuar = (p: HTMLElement, conTipo: boolean) => {
+        const fam = (p.dataset.familias ?? '').split(' ');
+        if (conTipo && !(p.dataset.necesidades ?? '').split(' ').includes(r.tipo)) return 0;
+        const cubre = fam.filter((f) => familias.includes(f)).length;
+        const sobra = fam.length - cubre;
+        if (cubre === 0 || cubre * 2 <= sobra) return 0;
+        // En empate gana el paquete cuyo nombre habla de este tipo de inmueble (casa, negocio, escuela…).
+        const nombre = (p.dataset.nombre ?? '');
+        const afin = (PALABRAS_TIPO[r.tipo] ?? []).some((w) => nombre.includes(w)) ? 1 : 0;
+        return cubre * 2 - sobra + afin;
+      };
+      let puntuados = paquetes.map((p) => [p, puntuar(p, true)] as const).filter(([, s]) => s > 0);
+      const exacto = puntuados.length > 0;
+      if (!exacto) puntuados = paquetes.map((p) => [p, puntuar(p, false)] as const).filter(([, s]) => s > 0);
+      const elegidos = puntuados.slice().sort((a, b) => b[1] - a[1]).slice(0, 4).map(([p]) => p);
+      const contenedorPaquetes = document.getElementById('resultado-paquetes');
+      paquetes.forEach((p) => (p.hidden = !elegidos.includes(p)));
+      contenedorPaquetes?.append(...elegidos, ...paquetes.filter((p) => !elegidos.includes(p)));
+      bloquePaquetes.hidden = elegidos.length === 0;
+
+      // Productos: hasta 8 de las familias elegidas para este tipo de inmueble, repartidos entre temas.
+      const visibles: HTMLElement[] = [];
+      for (let ronda = 0; visibles.length < 8 && ronda < 8; ronda++) {
+        for (const f of familias) {
+          const candidatos = fichas.filter((x) => x.dataset.familia === f && (x.dataset.necesidades ?? '').split(' ').includes(r.tipo));
+          const siguiente = candidatos[ronda];
+          if (siguiente && visibles.length < 8) visibles.push(siguiente);
+        }
+      }
+      fichas.forEach((x) => (x.hidden = !visibles.includes(x)));
+      catalogo.href = `/catalogo?necesidad=${encodeURIComponent(r.tipo)}${familias.length === 1 ? `&familia=${encodeURIComponent(familias[0])}` : ''}`;
+
+      const temasTexto = r.temas.map((t) => (t.dataset.nombre ?? '').toLowerCase());
+      titulo.textContent = `Para ${tipoNombre.toLowerCase()}: ${temasTexto.join(', ')}`;
+      const partes = [
+        exacto ? 'Estos paquetes y productos cubren lo que nos dijo.' : 'No tenemos un paquete exacto para su caso; estos son los más cercanos y en la visita lo armamos a su medida.',
+        r.tamano!.value === 'grande' ? 'Para un lugar grande, el número de equipos y las zonas se definen con un recorrido en sitio.' : 'La cantidad de equipos se ajusta en la visita.',
+        r.monitoreo!.value === 'no' ? 'El sistema puede avisarle directamente a su teléfono.' : 'Le explicamos cómo funciona el monitoreo 24/7 con nuestra central de monitoreo.',
+      ];
+      resumen.textContent = partes.join(' ');
+      const extras = r.temas.map((t) => t.dataset.extra ?? '').filter(Boolean);
+      extra.textContent = extras.length ? `También puede interesarle: ${Array.from(new Set(extras)).join('; ')}. Estas soluciones se cotizan como servicio.` : '';
+      extra.hidden = extras.length === 0;
+      guia.href = `/guias/${encodeURIComponent(r.tipo)}`;
+
+      const mensaje = [
+        'Hola, usé el asistente de su sitio y quiero una cotización.',
+        `Para: ${tipoNombre}.`,
+        `Me preocupa: ${temasTexto.join(', ')}.`,
+        `Tamaño: ${(r.tamano!.dataset.nombre ?? '').toLowerCase()}.`,
+        `Monitoreo 24/7: ${(r.monitoreo!.dataset.nombre ?? '').toLowerCase()}.`,
+      ].join(' ');
+      wa.href = `${wa.dataset.base}?text=${encodeURIComponent(mensaje)}`;
+
+      const params = new URLSearchParams({ tipo: r.tipo, temas: r.temas.map((t) => t.value).join(','), tamano: r.tamano!.value, monitoreo: r.monitoreo!.value });
+      history.replaceState(null, '', `?${params}`);
+      resultado!.hidden = false;
+      if (enfocar) resultado!.focus();
+    }
+
+    formulario.addEventListener('submit', (e) => {
+      e.preventDefault();
+      mostrar(true);
+    });
+    formulario.addEventListener('reset', () => {
+      resultado.hidden = true;
+      falta.hidden = true;
+      history.replaceState(null, '', location.pathname);
+    });
+
+    // Respuestas en la dirección: se restauran y se muestra el resultado.
+    const pedida = new URLSearchParams(location.search);
+    const marcar = (nombre: string, valor: string | null) => {
+      if (!valor) return;
+      const entrada = Array.from(formulario.querySelectorAll<HTMLInputElement>(`input[name="${nombre}"]`)).find((i) => i.value === valor);
+      if (entrada) entrada.checked = true;
+    };
+    marcar('tipo', pedida.get('tipo'));
+    marcar('tamano', pedida.get('tamano'));
+    marcar('monitoreo', pedida.get('monitoreo'));
+    (pedida.get('temas') ?? '').split(',').forEach((t) => marcar('temas', t));
+    if (pedida.get('tipo')) mostrar(false);
+  }
+</script>

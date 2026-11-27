@@ -1,0 +1,38 @@
+{
+  "name": "dac-security-web",
+  "version": "0.4.0",
+  "private": true,
+  "description": "Sitio web de catálogo y publicidad de DAC Security (código saneado para publicación).",
+  "type": "module",
+  "workspaces": [
+    "apps/sitio",
+    "apps/panel",
+    "apps/funciones",
+    "plataforma"
+  ],
+  "engines": {
+    "node": ">=22.23.4 <23"
+  },
+  "scripts": {
+    "vigia": "node tools/nomenclatura/vigia.mjs",
+    "centinela": "node tools/seguridad/centinela.mjs",
+    "plataforma:generar": "node tools/plataforma/generar-firebase.mjs",
+    "reglas:verificar": "node tools/reglas/verificar-reglas.mjs",
+    "reglas:emulador": "npm run reglas:emulador -w @dac/plataforma",
+    "seguridad": "npm run vigia && npm run centinela && npm run reglas:verificar",
+    "sitio:dev": "npm run dev -w @dac/sitio",
+    "sitio:lan": "npm run lan -w @dac/sitio",
+    "sitio:p1": "npm run p1 -w @dac/sitio",
+    "panel:dev": "npm run dev -w @dac/panel",
+    "panel:construir": "npm run construir -w @dac/panel",
+    "funciones:construir": "npm run construir -w @dac/funciones",
+    "funciones:tipos": "npm run tipos -w @dac/funciones",
+    "funciones:prueba": "npm run prueba -w @dac/funciones",
+    "local:emuladores": "npm run construir -w @dac/funciones && npx --yes firebase-tools@14.27.0 emulators:start --only auth,functions,firestore,storage --project demo-dac-local",
+    "local:sembrar": "FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099 FIREBASE_STORAGE_EMULATOR_HOST=127.0.0.1:9199 GCLOUD_PROJECT=demo-dac-local node apps/funciones/herramientas/sembrar-emulador.mjs",
+    "local:cargar": "FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099 FIREBASE_STORAGE_EMULATOR_HOST=127.0.0.1:9199 GCLOUD_PROJECT=demo-dac-local node apps/funciones/herramientas/cargar-catalogo.mjs",
+    "local:extraer": "FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 FIREBASE_STORAGE_EMULATOR_HOST=127.0.0.1:9199 GCLOUD_PROJECT=demo-dac-local node apps/funciones/herramientas/yalt-extraer.mjs",
+    "local:sonda": "FIRESTORE_EMULATOR_HOST=127.0.0.1:8080 FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099 FIREBASE_STORAGE_EMULATOR_HOST=127.0.0.1:9199 GCLOUD_PROJECT=demo-dac-local node apps/funciones/herramientas/sonda-seguridad.mjs",
+    "verificar": "npm run seguridad && npm run funciones:tipos && npm run funciones:prueba && npm run sitio:p1 && npm run panel:construir"
+  }
+}

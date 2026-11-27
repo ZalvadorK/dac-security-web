@@ -1,0 +1,14 @@
+rules_version = '2';
+
+// Constitución P2 · RS-17 v1.1 · ADR-0004
+// Ningún cliente —ni el navegador del visitante ni el del panel— lee ni escribe directamente.
+// Todo acceso pasa por las funciones del servidor, que usan credenciales de administración y
+// aplican la regla de tres pasos (ADR-0007). Estas reglas NO se relajan: `npm run reglas:verificar`
+// impide desplegar si aparece cualquier condición distinta de `false`.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{documento=**} {
+      allow read, write: if false;
+    }
+  }
+}

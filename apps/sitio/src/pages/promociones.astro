@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import Seccion from '../components/Seccion.astro';
+import Migas from '../components/Migas.astro';
+import BotonWhatsApp from '../components/BotonWhatsApp.astro';
+import FotoProducto from '../components/FotoProducto.astro';
+import { veloPromociones } from '../lib/contenido';
+
+/*
+ * PANT-08 · Promociones (RF-21, CU-05). La extracción solo trae las vigentes el día de la
+ * construcción; la reconstrucción diaria de las 00:10 retira las vencidas. Si una vence antes de la
+ * siguiente reconstrucción, el navegador la oculta por fecha (estado «parcial», CU-05 E2).
+ */
+const fechaLarga = (f: string) => {
+  const [a, m, d] = f.split('-').map(Number);
+  return new Date(a, m - 1, d).toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' });
+};
+---
+
+<Base titulo="Promociones" descripcion="Promociones vigentes de DAC Security en sistemas de seguridad electrónica y protección civil.">
+  <Seccion fondo="noche" espacio="md" claseInterna="flex flex-col gap-5">
+    <Migas ruta={[{ etiqueta: 'Inicio', href: '/' }, { etiqueta: 'Promociones' }]} />
+    <h1 class="titular-pagina m-0">Promociones</h1>
+  </Seccion>
+
+  <Seccion espacio="lg" claseInterna="flex flex-col gap-6">
+    <ul class="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(320px,1fr))] gap-5 p-0" id="promociones">
+      {veloPromociones.map((p) => (
+        <li class="flex flex-col border border-borde bg-papel" data-termino={p.termino}>
+          {p.foto && <FotoProducto foto={p.foto} alt={p.titulo} clase="h-[200px] border-b border-borde" />}
+          <div class="flex grow flex-col gap-3 p-6">
+            <span class="etiqueta-chica text-azul">Vigente hasta el {fechaLarga(p.termino)}</span>
+            <h2 class="m-0 font-serif text-[26px] font-medium leading-[1.15]">{p.titulo}</h2>
+            {p.descripcion.map((t) => <p class="m-0 text-[15px] leading-relaxed text-tinta-2">{t}</p>)}
+            <div class="mt-auto pt-2"><BotonWhatsApp texto="Quiero esta promoción" mensaje={`Hola, me interesa la promoción «${p.titulo}».`} evento="clic-whatsapp-promocion" /></div>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <div id="sin-promociones" hidden={veloPromociones.length > 0} class="flex-col gap-4 border border-borde bg-papel p-8" role="status">
+      <h2 class="m-0 font-serif text-[26px] font-medium">Por ahora no hay promociones vigentes</h2>
+      <p class="m-0 text-base leading-relaxed text-gris">Pregúntenos por WhatsApp: con gusto le cotizamos el sistema que necesita.</p>
+      <div><BotonWhatsApp evento="clic-whatsapp-sin-promociones" mensaje="Hola, ¿tienen alguna promoción vigente?" /></div>
+    </div>
+  </Seccion>
+</Base>
+
+<style is:global>
+  #sin-promociones:not([hidden]) { display: flex; }
+</style>
+
+<script>
+  // Oculta las promociones que vencieron después de la última construcción del sitio.
+  const hoy = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Mexico_City' });
+  const tarjetas = Array.from(document.querySelectorAll<HTMLElement>('[data-termino]'));
+  let vigentes = 0;
+  for (const t of tarjetas) {
+    const vencida = (t.dataset.termino ?? '') < hoy;
+    t.hidden = vencida;
+    if (!vencida) vigentes++;
+  }
+  const vacio = document.getElementById('sin-promociones');
+  if (vacio && tarjetas.length > 0) vacio.hidden = vigentes > 0;
+</script>

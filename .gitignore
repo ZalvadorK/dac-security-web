@@ -1,0 +1,45 @@
+# Dependencias y compilados
+node_modules/
+dist/
+.astro/
+.firebase/
+apps/funciones/lib/
+apps/funciones/.prueba/
+.prueba/
+.venv/
+__pycache__/
+
+# Secretos y configuración local: nunca en el repositorio
+.env
+.env.*
+!.env.ejemplo
+.envrc
+.firebaserc
+.secret.local
+.secret.*
+.npmrc
+.runtimeconfig.json
+*service-account*.json
+*serviceAccount*.json
+*-firebase-adminsdk-*.json
+*credentials*.json
+application_default_credentials.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+
+# Configuración local de herramientas, emuladores y registros
+.claude/
+.mcp.json
+emulator-data/
+*.log
+.DS_Store
+Thumbs.db
+
+# Material interno, fuera del repositorio
+/docs/
+/pdf/
+/assets/
+/CLAUDE.md

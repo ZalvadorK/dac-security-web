@@ -1,0 +1,13 @@
+{
+  "name": "@dac/plataforma",
+  "private": true,
+  "description": "Reglas de seguridad de Firestore y Storage y sus pruebas contra el emulador.",
+  "type": "module",
+  "scripts": {
+    "reglas:emulador": "npx --yes firebase-tools@14.27.0 emulators:exec --only firestore,storage --project demo-dac-reglas --config ../firebase.json \"node --test 'pruebas/*.prueba.mjs'\""
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "5.0.2",
+    "firebase": "12.19.0"
+  }
+}

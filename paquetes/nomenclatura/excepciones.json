@@ -1,0 +1,21 @@
+{
+  "_proposito": "Identificadores impuestos por terceros que el vigía debe aceptar. Solo se agrega lo que exige una API, una plataforma o un estándar; nunca un nombre propio para silenciar al vigía. Cada entrada lleva su motivo. Se revisa en cada Célula Roja.",
+  "identificadores": {
+    "apiKey": "Clave del objeto de configuración web que exige el SDK de Firebase (initializeApp).",
+    "client": "Nombre del parámetro que Astro impone en directivas client:*; no se declara como variable propia."
+  },
+  "variables_entorno": {
+    "FUNCTIONS_EMULATOR": "La fija el emulador de Firebase; se lee para negar el modo de emulador en producción.",
+    "GCLOUD_PROJECT": "La fija la plataforma; identifica el proyecto en tiempo de ejecución.",
+    "K_SERVICE": "La fija Cloud Run; no se define en el repositorio.",
+    "NODE_ENV": "Convención de Node y de las herramientas de construcción.",
+    "FIRESTORE_EMULATOR_HOST": "La fija el emulador de Firebase (o la terminal local en F2); solo la leen herramientas locales.",
+    "FIREBASE_AUTH_EMULATOR_HOST": "La fija el emulador de Firebase; solo la leen herramientas locales.",
+    "FIREBASE_STORAGE_EMULATOR_HOST": "La fija el emulador de Firebase; solo la leen herramientas locales."
+  },
+  "archivos_fuera_de_alcance": [
+    "plataforma/reglas/firestore.rules",
+    "plataforma/reglas/storage.rules",
+    "firebase.json"
+  ]
+}

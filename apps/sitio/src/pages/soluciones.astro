@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import Seccion from '../components/Seccion.astro';
+import Migas from '../components/Migas.astro';
+import BotonWhatsApp from '../components/BotonWhatsApp.astro';
+import { veloServicios, veloSoluciones } from '../data/soluciones';
+import { veloEnlaceMensaje } from '../data/sitio';
+---
+
+<Base
+  titulo="Soluciones y servicios"
+  descripcion="Catorce soluciones de seguridad electrónica y protección civil, diseñadas, instaladas y mantenidas por nuestro propio equipo."
+  activo="soluciones"
+>
+  <Seccion fondo="noche" espacio="md" claseInterna="flex flex-col gap-5">
+    <Migas ruta={[{ etiqueta: 'Inicio', href: '/' }, { etiqueta: 'Soluciones' }]} />
+    <h1 class="titular-pagina m-0">Soluciones y servicios</h1>
+    <p class="m-0 max-w-[760px] text-[clamp(17px,1.5vw,20px)] leading-relaxed text-hielo-2">
+      Catorce soluciones de seguridad electrónica y protección civil, diseñadas, instaladas y mantenidas por nuestro
+      propio equipo.
+    </p>
+  </Seccion>
+
+  <Seccion espacio="lg">
+    <ul class="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-4 p-0">
+      {
+        veloSoluciones.map((s) => (
+          <li class="flex">
+            <a
+              href={s.familia ? `/catalogo?familia=${s.familia}` : veloEnlaceMensaje(`Hola, quiero información de su solución de ${s.nombre.toLowerCase()}.`)}
+              rel={s.familia ? undefined : 'noopener'}
+              data-evento={s.familia ? undefined : 'clic-whatsapp-solucion'}
+              class="flex min-h-[172px] w-full flex-col gap-2.5 border border-borde bg-papel px-6 pb-[22px] pt-6 text-tinta no-underline transition-colors hover:border-azul"
+            >
+              <span class="font-serif text-[17px] text-azul">{s.num}</span>
+              <span class="text-[19px] font-semibold leading-[1.3]">{s.nombre}</span>
+              <span class="grow text-[15px] leading-relaxed text-gris">{s.texto}</span>
+              <span class="text-sm font-semibold text-azul">{s.familia ? 'Ver productos →' : 'Pedir información por WhatsApp →'}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </Seccion>
+
+  <Seccion fondo="marino" claseInterna="flex flex-col gap-10">
+    <div class="flex max-w-[720px] flex-col gap-3">
+      <h2 class="titular-seccion m-0">Cómo trabajamos</h2>
+      <p class="m-0 text-[17px] leading-relaxed text-hielo-3">Cada solución incluye los tres servicios, de principio a fin.</p>
+    </div>
+    <ul class="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-8 p-0">
+      {
+        veloServicios.map((s) => (
+          <li class="flex flex-col gap-2.5 border-t border-trazo-noche pt-5">
+            <span class="font-serif text-[28px]">{s.nombreLargo}</span>
+            <span class="text-[15px] leading-relaxed text-hielo-3">{s.texto}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </Seccion>
+
+  <Seccion fondo="papel" espacio="sm" claseInterna="flex flex-wrap items-center justify-between gap-6">
+    <h2 class="m-0 min-w-0 basis-[420px] flex-1 font-serif text-[clamp(28px,3vw,40px)] font-medium leading-[1.15]">
+      ¿No sabe qué solución necesita? Cuéntenos su caso.
+    </h2>
+    <BotonWhatsApp evento="clic-whatsapp-soluciones" mensaje="Hola, quiero que me ayuden a elegir una solución de seguridad." />
+  </Seccion>
+</Base>

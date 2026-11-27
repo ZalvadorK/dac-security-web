@@ -1,0 +1,69 @@
+---
+import Icono from './Icono.astro';
+import { veloEnlaceMensaje, veloEmpresa } from '../data/sitio';
+import { veloSucursalesPublicas } from '../lib/contenido';
+---
+
+<footer class="bg-noche text-hielo-2">
+  <div class="pad-x mx-auto flex max-w-[1280px] flex-col gap-10 pb-10 pt-16">
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-10">
+      <div class="flex flex-col gap-4">
+        <img src="/img/logo-dac.png" alt="DAC Security Corporation" width="79" height="56" class="h-14 w-auto self-start" />
+        <p class="m-0 text-sm leading-relaxed">{veloEmpresa.lema}. Más de 10 años en el mercado de la seguridad.</p>
+      </div>
+
+      <div class="flex flex-col gap-1 text-sm leading-normal">
+        <h2 class="etiqueta-chica m-0 mb-2 text-xs text-white">Contacto</h2>
+        <a href={veloEmpresa.telefono.href} class="flex min-h-11 items-center text-hielo-2 no-underline hover:text-white hover:underline">
+          Teléfono {veloEmpresa.telefono.texto}
+        </a>
+        <a href={veloEnlaceMensaje()} class="flex min-h-11 items-center text-hielo-2 no-underline hover:text-white hover:underline" rel="noopener">
+          WhatsApp {veloEmpresa.whatsapp.texto}
+        </a>
+        <a href={`mailto:${veloEmpresa.correo}`} class="flex min-h-11 items-center break-all text-hielo-2 no-underline hover:text-white hover:underline">
+          {veloEmpresa.correo}
+        </a>
+      </div>
+
+      <div class="flex flex-col gap-1 text-sm leading-normal">
+        <h2 class="etiqueta-chica m-0 mb-2 text-xs text-white">Sucursales</h2>
+        {
+          veloSucursalesPublicas.map((s) => (
+            <a href="/sucursales" class="flex min-h-11 items-center text-hielo-2 no-underline hover:text-white hover:underline">
+              {s.nombre}, {s.estado}
+            </a>
+          ))
+        }
+        <a href="/que-necesito" class="flex min-h-11 items-center text-hielo-2 no-underline hover:text-white hover:underline">¿Qué sistema necesito?</a>
+      </div>
+
+      <div class="flex flex-col gap-1 text-sm leading-normal">
+        <h2 class="etiqueta-chica m-0 mb-2 text-xs text-white">Síguenos</h2>
+        {
+          veloEmpresa.redes.map((r) => (
+            <a href={r.href} class="flex min-h-11 items-center text-hielo-2 no-underline hover:text-white hover:underline" rel="noopener">
+              {r.nombre} · {r.usuario}
+            </a>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="flex flex-wrap justify-between gap-3 border-t border-linea-noche pt-6 text-[13px]">
+      <span>© {veloEmpresa.anio} {veloEmpresa.razonSocial}</span>
+      <span>Aviso de privacidad · por redactar</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Barra fija de contacto en el teléfono. -->
+<div class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-[#dad5cb] bg-papel px-3 py-2.5 lg:hidden">
+  <a href={veloEmpresa.telefono.href} class="btn btn-borde min-h-[52px] px-0">
+    <Icono nombre="telefono" color="currentColor" />
+    Llamar
+  </a>
+  <a href={veloEnlaceMensaje()} class="btn btn-wa min-h-[52px] px-0" rel="noopener">
+    <Icono nombre="whatsapp" color="#052012" />
+    WhatsApp
+  </a>
+</div>

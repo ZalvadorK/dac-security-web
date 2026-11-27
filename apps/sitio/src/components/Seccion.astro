@@ -1,0 +1,48 @@
+---
+/**
+ * Banda de página: fondo de ancho completo + contenedor de 1280 px.
+ * Alterna secciones en azul noche con bandas claras (dirección «Centro de monitoreo»).
+ */
+interface Props {
+  fondo?: 'fondo' | 'papel' | 'noche' | 'marino';
+  espacio?: 'xl' | 'lg' | 'md' | 'sm' | 'ninguno';
+  bordeSuperior?: boolean;
+  id?: string;
+  clase?: string;
+  claseInterna?: string;
+  etiquetaAria?: string;
+}
+const {
+  fondo = 'fondo',
+  espacio = 'xl',
+  bordeSuperior = false,
+  id,
+  clase = '',
+  claseInterna = '',
+  etiquetaAria,
+} = Astro.props;
+
+const fondos = {
+  fondo: '',
+  papel: 'bg-papel',
+  noche: 'bg-noche text-white',
+  marino: 'bg-marino text-white',
+};
+const espacios = {
+  xl: 'pad-y-xl',
+  lg: 'pad-y-lg',
+  md: 'pad-y-md',
+  sm: 'pad-y-sm',
+  ninguno: '',
+};
+---
+
+<section
+  id={id}
+  aria-label={etiquetaAria}
+  class:list={['pad-x', fondos[fondo], espacios[espacio], bordeSuperior && 'border-t border-borde', clase]}
+>
+  <div class:list={['mx-auto max-w-[1280px]', claseInterna]}>
+    <slot />
+  </div>
+</section>

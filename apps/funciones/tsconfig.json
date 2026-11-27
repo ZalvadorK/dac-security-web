@@ -1,0 +1,24 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2023"],
+    "types": ["node"],
+    "strict": true,
+    "noUncheckedIndexedAccess": false,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "exactOptionalPropertyTypes": false,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "baseUrl": ".",
+    "paths": {
+      "@dac/nomenclatura": ["../../paquetes/nomenclatura/src/index.ts"],
+      "@dac/dominio": ["../../paquetes/dominio/src/index.ts"]
+    }
+  },
+  "include": ["src/**/*.ts", "prueba/**/*.ts", "../../paquetes/*/src/**/*.ts"]
+}

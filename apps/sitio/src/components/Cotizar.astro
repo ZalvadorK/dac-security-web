@@ -1,0 +1,33 @@
+---
+import BotonWhatsApp from './BotonWhatsApp.astro';
+import Icono from './Icono.astro';
+import { veloEmpresa } from '../data/sitio';
+
+/**
+ * Bloque de cotización personal (RF-15, RF-16, RF-17; indicación del cliente). El sitio
+ * no publica precios: cada sistema se cotiza según el inmueble, por WhatsApp o por llamada. El mensaje
+ * de WhatsApp ya lleva lo que el visitante estaba viendo; nunca se le pide teclear datos.
+ */
+interface Props {
+  mensaje: string;
+  evento: string;
+  titulo?: string;
+  oscuro?: boolean;
+}
+const { mensaje, evento, titulo = 'Cotización personal', oscuro = false } = Astro.props;
+---
+
+<div class:list={['flex flex-col gap-4 border p-6', oscuro ? 'border-linea-noche bg-noche-2 text-white' : 'border-borde bg-papel']}>
+  <p class:list={['etiqueta m-0', oscuro ? 'text-hielo' : 'text-azul']}>{titulo}</p>
+  <p class:list={['m-0 text-[15px] leading-relaxed', oscuro ? 'text-hielo-2' : 'text-tinta-2']}>
+    Cada instalación es distinta. El precio, la garantía y la ficha técnica se los confirmamos en su cotización, según
+    su inmueble y lo que necesita proteger.
+  </p>
+  <div class="flex flex-wrap gap-3">
+    <BotonWhatsApp texto="Cotizar por WhatsApp" mensaje={mensaje} evento={evento} conIcono />
+    <a href={veloEmpresa.telefono.href} class:list={['btn', oscuro ? 'btn-borde-claro' : 'btn-borde']} data-evento={`${evento}-llamada`}>
+      <Icono nombre="telefono" color="currentColor" />
+      Llamar {veloEmpresa.telefono.texto}
+    </a>
+  </div>
+</div>

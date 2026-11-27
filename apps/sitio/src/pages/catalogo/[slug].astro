@@ -1,0 +1,125 @@
+---
+import Base from '../../layouts/Base.astro';
+import Seccion from '../../components/Seccion.astro';
+import Migas from '../../components/Migas.astro';
+import FotoProducto from '../../components/FotoProducto.astro';
+import Cotizar from '../../components/Cotizar.astro';
+import TarjetaProducto from '../../components/TarjetaProducto.astro';
+import { veloNombreNecesidad } from '../../data/necesidades';
+import { veloFichas, veloPaquetesDeFicha, type VeloFicha } from '../../lib/contenido';
+
+/*
+ * PANT-05 · Ficha de producto (S4.2.1, S4.2.3). Lo primero: foto, nombre y el botón de WhatsApp con
+ * el producto ya escrito en el mensaje. Sin precio, garantía ni ficha técnica: se confirman en la
+ * cotización personal (indicación del cliente; CR-0003 por firmar).
+ */
+export function getStaticPaths() {
+  return veloFichas.map((ficha) => ({ params: { slug: ficha.slug }, props: { ficha } }));
+}
+
+interface Props {
+  ficha: VeloFicha;
+}
+const { ficha: p } = Astro.props;
+const mensaje = `Hola, me interesa cotizar ${p.nombre} (clave ${p.clave}) que vi en su sitio.`;
+const relacionados = veloFichas
+  .filter((o) => o.id !== p.id && o.familia === p.familia)
+  .sort((a, b) => b.necesidades.filter((n) => p.necesidades.includes(n)).length - a.necesidades.filter((n) => p.necesidades.includes(n)).length)
+  .slice(0, 4);
+const paquetes = veloPaquetesDeFicha(p.id);
+---
+
+<Base titulo={p.nombre} descripcion={(p.descripcion[0] ?? p.nombre).slice(0, 158)} activo="catalogo">
+  <Seccion fondo="noche" espacio="md" claseInterna="flex flex-col gap-5">
+    <Migas
+      ruta={[
+        { etiqueta: 'Inicio', href: '/' },
+        { etiqueta: 'Catálogo', href: '/catalogo' },
+        { etiqueta: p.familiaNombre, href: `/catalogo?familia=${p.familia}` },
+        { etiqueta: p.nombre },
+      ]}
+    />
+    <p class="etiqueta m-0 text-hielo">{p.familiaNombre}{p.marca ? ` · ${p.marca}` : ''}</p>
+    <h1 class="titular-pagina m-0 max-w-[980px]">{p.nombre}</h1>
+    <p class="m-0 text-[15px] tabular-nums text-hielo-2">Clave {p.clave}</p>
+  </Seccion>
+
+  <Seccion espacio="lg" claseInterna="flex flex-wrap gap-14">
+    <FotoProducto foto={p.foto} alt={p.nombre} prioritaria clase="min-h-[320px] min-w-0 basis-[380px] flex-1 border border-borde lg:min-h-[420px]" />
+
+    <div class="flex min-w-0 basis-[420px] flex-[1.2] flex-col gap-6">
+      <div class="flex flex-col gap-4 text-[17px] leading-[1.7] text-tinta-2">
+        {p.descripcion.map((t) => <p class="m-0">{t}</p>)}
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <p class="etiqueta m-0 text-gris">Para quién es</p>
+        <ul class="m-0 flex list-none flex-wrap gap-2 p-0">
+          {
+            p.necesidades.map((n) => (
+              <li>
+                <a href={`/catalogo?necesidad=${n}`} class="flex min-h-11 items-center border border-borde bg-papel px-4 text-[15px] text-tinta no-underline hover:border-azul">
+                  {veloNombreNecesidad(n)}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <Cotizar mensaje={mensaje} evento="clic-whatsapp-producto" />
+    </div>
+  </Seccion>
+
+  {
+    p.caracteristicas.length > 0 && (
+      <Seccion fondo="papel" espacio="md" claseInterna="flex flex-col gap-6">
+        <h2 class="titular-seccion m-0">Características</h2>
+        <dl class="m-0 grid grid-cols-1 border-t border-borde md:grid-cols-2 md:gap-x-12">
+          {p.caracteristicas.map((c) => (
+            <div class="flex flex-wrap justify-between gap-x-6 gap-y-1 border-b border-borde py-4">
+              <dt class="text-[15px] text-gris">{c.etiqueta}</dt>
+              <dd class="m-0 text-right text-[15px] font-semibold">{c.valor}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="m-0 text-sm text-gris">Datos tomados del catálogo 2026 de DAC Security. La configuración final se confirma en su cotización.</p>
+      </Seccion>
+    )
+  }
+
+  {
+    paquetes.length > 0 && (
+      <Seccion espacio="md" claseInterna="flex flex-col gap-6">
+        <h2 class="titular-seccion m-0">Este producto forma parte de</h2>
+        <ul class="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-4 p-0">
+          {paquetes.map((q) => (
+            <li class="flex">
+              <a href={`/paquetes/${q.slug}`} class="flex w-full flex-col gap-2 border border-borde bg-papel p-6 text-tinta no-underline hover:border-azul">
+                <span class="etiqueta-chica text-gris">Paquete · {q.fichas.length} productos</span>
+                <span class="font-serif text-[22px] leading-[1.2]">{q.nombre}</span>
+                <span class="text-[15px] font-semibold text-azul">Ver paquete →</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Seccion>
+    )
+  }
+
+  {
+    relacionados.length > 0 && (
+      <Seccion fondo={paquetes.length > 0 ? 'papel' : 'fondo'} espacio="md" claseInterna="flex flex-col gap-6">
+        <h2 class="titular-seccion m-0">Otros productos de {p.familiaNombre.toLowerCase()}</h2>
+        <ul class="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-4 p-0">
+          {relacionados.map((o) => <TarjetaProducto ficha={o} />)}
+        </ul>
+      </Seccion>
+    )
+  }
+
+  <Seccion espacio="sm" bordeSuperior claseInterna="flex flex-wrap gap-6">
+    <a href="/catalogo" class="flex min-h-11 items-center text-base font-semibold text-azul">← Volver al catálogo</a>
+    <a href="/que-necesito" class="flex min-h-11 items-center text-base font-semibold text-azul">¿No sabe qué sistema necesita? Le ayudamos →</a>
+  </Seccion>
+</Base>

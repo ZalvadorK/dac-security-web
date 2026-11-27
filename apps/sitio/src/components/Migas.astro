@@ -1,0 +1,26 @@
+---
+/** Ruta de navegación. El último elemento es la página actual y no es enlace. */
+interface Props {
+  ruta: ReadonlyArray<{ etiqueta: string; href?: string }>;
+  tema?: 'oscuro' | 'claro';
+}
+const { ruta, tema = 'oscuro' } = Astro.props;
+const colorTexto = tema === 'oscuro' ? 'text-hielo' : 'text-gris';
+---
+
+<nav aria-label="Ruta" class={`flex flex-wrap items-center gap-x-2 text-sm ${colorTexto}`}>
+  {
+    ruta.map((paso, i) => (
+      <>
+        {i > 0 && <span aria-hidden="true">/</span>}
+        {paso.href ? (
+          <a href={paso.href} class={`flex min-h-11 min-w-11 items-center underline-offset-2 hover:underline ${tema === 'oscuro' ? 'text-hielo' : 'text-azul'}`}>
+            {paso.etiqueta}
+          </a>
+        ) : (
+          <span aria-current="page">{paso.etiqueta}</span>
+        )}
+      </>
+    ))
+  }
+</nav>

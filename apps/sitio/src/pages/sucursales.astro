@@ -1,0 +1,102 @@
+---
+import Base from '../layouts/Base.astro';
+import Seccion from '../components/Seccion.astro';
+import Migas from '../components/Migas.astro';
+import BotonWhatsApp from '../components/BotonWhatsApp.astro';
+import { veloEmpresa } from '../data/sitio';
+import { veloSucursalesPublicas } from '../lib/contenido';
+
+const urlMapa = (consulta: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(consulta)}`;
+const urlIncrustado = (consulta: string) => `https://www.google.com/maps?q=${encodeURIComponent(consulta)}&output=embed`;
+---
+
+<Base
+  titulo="Sucursales y contacto"
+  descripcion="Sucursales de DAC Security en la ciudad de Puebla y en Santa María Acuitlapilco, Tlaxcala. Teléfono, WhatsApp y correo."
+  activo="sucursales"
+>
+  <Seccion fondo="noche" espacio="md" claseInterna="flex flex-col gap-5">
+    <Migas ruta={[{ etiqueta: 'Inicio', href: '/' }, { etiqueta: 'Sucursales' }]} />
+    <h1 class="titular-pagina m-0">Sucursales y contacto</h1>
+    <p class="m-0 max-w-[760px] text-[clamp(17px,1.5vw,20px)] leading-relaxed text-hielo-2">
+      Visítenos o escríbanos. Le atendemos en Puebla y en Tlaxcala.
+    </p>
+  </Seccion>
+
+  <Seccion espacio="lg" claseInterna="flex flex-col gap-10">
+    <ul class="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(320px,1fr))] gap-6 p-0">
+      {
+        veloSucursalesPublicas.map((s) => (
+          <li class="flex flex-col gap-4 border border-borde bg-papel p-7">
+            <span class="etiqueta text-gris">{s.estado}</span>
+            <h2 class="m-0 font-serif text-[28px] font-medium leading-[1.15]">{s.nombre}</h2>
+            <p class="m-0 text-base leading-relaxed text-tinta-2">{s.domicilio}</p>
+            <p class="m-0 text-sm text-gris">Horario: {s.horario.toLowerCase() === 'por confirmar' ? 'por confirmar' : s.horario}</p>
+            <p class="m-0 text-sm text-gris">
+              Teléfono <a href={`tel:${s.telefono.replace(/\D/g, '')}`} class="font-semibold text-marino">{s.telefono}</a>
+            </p>
+
+            <div
+              class="flex min-h-[220px] flex-col items-start justify-center gap-3 border border-dashed border-trazo bg-fondo p-5"
+              data-mapa
+              data-src={urlIncrustado(s.consultaMapa)}
+              data-titulo={`Mapa de ${s.nombre}`}
+            >
+              <p class="m-0 text-sm leading-relaxed text-gris">
+                El mapa se carga solo si usted lo pide, para no enviar datos a otros sitios sin necesidad.
+              </p>
+              <button type="button" class="btn btn-borde" data-cargar-mapa>Ver mapa aquí</button>
+            </div>
+
+            <a href={urlMapa(s.consultaMapa)} class="flex min-h-11 items-center text-base font-semibold text-azul" rel="noopener" target="_blank">
+              Cómo llegar →
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </Seccion>
+
+  <Seccion fondo="papel" espacio="lg" claseInterna="flex flex-col gap-8">
+    <h2 class="titular-seccion m-0">Otras formas de contacto</h2>
+    <ul class="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-4 p-0">
+      <li class="flex flex-col gap-1 border border-borde bg-fondo p-6">
+        <span class="etiqueta text-gris">Teléfono</span>
+        <a href={veloEmpresa.telefono.href} class="flex min-h-11 items-center text-xl font-semibold text-marino">{veloEmpresa.telefono.texto}</a>
+      </li>
+      <li class="flex flex-col gap-1 border border-borde bg-fondo p-6">
+        <span class="etiqueta text-gris">Correo</span>
+        <a href={`mailto:${veloEmpresa.correo}`} class="flex min-h-11 items-center break-all text-base font-semibold text-marino">{veloEmpresa.correo}</a>
+      </li>
+      {
+        veloEmpresa.redes.map((r) => (
+          <li class="flex flex-col gap-1 border border-borde bg-fondo p-6">
+            <span class="etiqueta text-gris">{r.nombre}</span>
+            <a href={r.href} rel="noopener" target="_blank" class="flex min-h-11 items-center text-base font-semibold text-marino">{r.usuario}</a>
+          </li>
+        ))
+      }
+    </ul>
+    <div>
+      <BotonWhatsApp conIcono evento="clic-whatsapp-sucursales" />
+    </div>
+  </Seccion>
+</Base>
+
+<script>
+  // El mapa de terceros solo se carga cuando la persona lo pide (sin cookies ni rastreo previo).
+  document.querySelectorAll<HTMLElement>('[data-mapa]').forEach((caja) => {
+    const boton = caja.querySelector<HTMLButtonElement>('[data-cargar-mapa]');
+    boton?.addEventListener('click', () => {
+      const marco = document.createElement('iframe');
+      marco.src = caja.dataset.src ?? '';
+      marco.title = caja.dataset.titulo ?? 'Mapa';
+      marco.loading = 'lazy';
+      marco.referrerPolicy = 'no-referrer';
+      marco.className = 'h-[300px] w-full border-0';
+      caja.replaceChildren(marco);
+      caja.classList.remove('border-dashed', 'p-5', 'justify-center');
+      caja.classList.add('p-0');
+    });
+  });
+</script>

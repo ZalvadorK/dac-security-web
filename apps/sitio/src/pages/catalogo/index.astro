@@ -1,0 +1,259 @@
+---
+import Base from '../../layouts/Base.astro';
+import Seccion from '../../components/Seccion.astro';
+import Migas from '../../components/Migas.astro';
+import BotonWhatsApp from '../../components/BotonWhatsApp.astro';
+import TarjetaProducto from '../../components/TarjetaProducto.astro';
+import { veloNecesidadesSitio } from '../../data/necesidades';
+import { veloEnlaceMensaje } from '../../data/sitio';
+import { veloFamiliasConProductos, veloFichas, veloPaquetes } from '../../lib/contenido';
+
+/*
+ * PANT-04 · Catálogo (S4.2.1 y S4.2.2). Búsqueda y filtros en el navegador sobre un índice que se
+ * genera al construir (texto normalizado en cada tarjeta): no hay consultas a ninguna base (RS-02).
+ *
+ * Seis estados: con datos (lista y contador) · vacío por filtros (mensaje + WhatsApp con lo buscado) ·
+ * cargando (la caja dice «Preparando búsqueda…» hasta que el script está listo; la lista ya se ve) ·
+ * error (si el script no corre, la caja queda deshabilitada y la lista completa sigue visible) ·
+ * parcial (sin productos publicados: se ofrece WhatsApp) · sin permiso (no aplica, sitio público).
+ */
+const total = veloFichas.length;
+---
+
+<Base
+  titulo="Catálogo de productos"
+  descripcion={`${total} productos de videovigilancia, control de acceso, alarmas, incendio, seguridad perimetral, rastreo vehicular y protección personal. Cotización personal por WhatsApp.`}
+  activo="catalogo"
+>
+  <Seccion fondo="noche" espacio="md" claseInterna="flex flex-col gap-5">
+    <Migas ruta={[{ etiqueta: 'Inicio', href: '/' }, { etiqueta: 'Catálogo' }]} />
+    <h1 class="titular-pagina m-0">Catálogo de productos</h1>
+    <p class="m-0 max-w-[760px] text-[clamp(17px,1.5vw,20px)] leading-relaxed text-hielo-2">
+      Equipos de seguridad electrónica y protección civil. Elija para quién es, busque por nombre o clave y pida su
+      cotización por WhatsApp.
+    </p>
+  </Seccion>
+
+  <Seccion espacio="md" claseInterna="flex flex-col gap-8">
+    {
+      total === 0 ? (
+        <div class="flex flex-col gap-4 border border-borde bg-papel p-8" role="status">
+          <h2 class="m-0 font-serif text-[26px] font-medium">Estamos actualizando el catálogo</h2>
+          <p class="m-0 text-base leading-relaxed text-gris">Escríbanos y le decimos qué equipo le conviene.</p>
+          <div><BotonWhatsApp evento="clic-whatsapp-catalogo-vacio" mensaje="Hola, quiero información de sus productos." /></div>
+        </div>
+      ) : (
+        <>
+          <form class="flex flex-col gap-6" role="search" id="filtros" aria-label="Buscar y filtrar productos">
+            <div class="flex flex-col gap-2">
+              <label for="buscar" class="etiqueta text-gris">Buscar un producto</label>
+              <input
+                id="buscar"
+                type="search"
+                autocomplete="off"
+                maxlength="80"
+                disabled
+                placeholder="Preparando búsqueda…"
+                data-texto-listo="Por ejemplo: cámara térmica, extintor, DAC-VV-001"
+                class="min-h-12 w-full max-w-[560px] border border-trazo bg-white px-4 text-base text-tinta disabled:bg-arena-2"
+              />
+            </div>
+
+            <fieldset class="m-0 flex min-w-0 flex-col gap-2 border-0 p-0">
+              <legend class="etiqueta mb-2 p-0 text-gris">Para quién</legend>
+              <div class="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 lg:flex-wrap lg:overflow-visible" data-grupo="necesidad">
+                <button type="button" class="chip shrink-0" data-valor="" aria-pressed="true">Todos</button>
+                {veloNecesidadesSitio.map((n) => <button type="button" class="chip shrink-0" data-valor={n.id} aria-pressed="false">{n.nombre}</button>)}
+              </div>
+            </fieldset>
+
+            <fieldset class="m-0 flex min-w-0 flex-col gap-2 border-0 p-0">
+              <legend class="etiqueta mb-2 p-0 text-gris">Tipo de producto</legend>
+              <div class="flex flex-wrap gap-2" data-grupo="familia">
+                <button type="button" class="chip" data-valor="" aria-pressed="true">Todos</button>
+                {veloFamiliasConProductos.map((f) => <button type="button" class="chip" data-valor={f.id} aria-pressed="false">{f.nombre} <span class="text-[13px] opacity-70">({f.total})</span></button>)}
+              </div>
+            </fieldset>
+          </form>
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <p class="m-0 text-[15px] text-gris" role="status" aria-live="polite" id="conteo">{total} productos</p>
+            <button type="button" id="limpiar" hidden class="flex min-h-11 items-center bg-transparent text-[15px] font-semibold text-azul">Quitar filtros</button>
+          </div>
+
+          <ul class="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(270px,1fr))] gap-4 p-0" id="lista">
+            {veloFichas.map((f, i) => <TarjetaProducto ficha={f} prioritaria={i < 4} conFiltro />)}
+          </ul>
+
+          <div id="sin-resultados" hidden class="flex-col gap-4 border border-borde bg-papel p-8" role="status">
+            <h2 class="m-0 font-serif text-[26px] font-medium">No encontramos productos con esos filtros</h2>
+            <p class="m-0 text-base leading-relaxed text-gris">
+              Quite algún filtro o cuéntenos qué necesita: le ayudamos a encontrar el equipo indicado.
+            </p>
+            <div class="flex flex-wrap gap-3">
+              <button type="button" class="btn btn-borde" data-limpiar>Ver todo el catálogo</button>
+              <a id="wa-sin-resultados" class="btn btn-wa" rel="noopener" data-evento="clic-whatsapp-sin-resultados" data-base={veloEnlaceMensaje()} href={veloEnlaceMensaje('Hola, busco un producto que no encontré en el catálogo.')}>Cuéntenos qué necesita</a>
+            </div>
+          </div>
+        </>
+      )
+    }
+  </Seccion>
+
+  {
+    veloPaquetes.length > 0 && (
+      <Seccion fondo="papel" espacio="md" claseInterna="flex flex-wrap items-center justify-between gap-6">
+        <div class="flex min-w-0 basis-[460px] flex-1 flex-col gap-2">
+          <h2 class="titular-seccion m-0">¿Prefiere una solución armada?</h2>
+          <p class="m-0 text-[17px] leading-relaxed text-gris">
+            {veloPaquetes.length} paquetes que combinan productos del catálogo para casos comunes: casa, comercio, escuela, industria y flotillas.
+          </p>
+        </div>
+        <a href="/paquetes" class="btn btn-solido">Ver paquetes</a>
+      </Seccion>
+    )
+  }
+</Base>
+
+<style is:global>
+  .chip {
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--color-trazo);
+    background: #fff;
+    color: var(--color-tinta);
+    font: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .chip:hover {
+    border-color: var(--color-azul);
+  }
+  .chip[aria-pressed='true'] {
+    background: var(--color-marino);
+    border-color: var(--color-marino);
+    color: #fff;
+  }
+  #sin-resultados:not([hidden]) {
+    display: flex;
+  }
+</style>
+
+<script>
+  // Búsqueda y filtros del catálogo en el navegador. Sin servicios externos y sin guardar nada del
+  // visitante: el estado vive solo en la dirección (?q=&necesidad=&familia=) para poder compartirla.
+  const normalizar = (t: string) =>
+    t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9ñ]+/g, ' ').trim();
+
+  const lista = document.getElementById('lista');
+  const caja = document.getElementById('buscar') as HTMLInputElement | null;
+  if (lista && caja) {
+    const items = Array.from(lista.querySelectorAll<HTMLElement>('[data-producto]'));
+    const ordenOriginal = items.slice();
+    const conteo = document.getElementById('conteo');
+    const vacio = document.getElementById('sin-resultados');
+    const limpiar = document.getElementById('limpiar');
+    const waVacio = document.getElementById('wa-sin-resultados') as HTMLAnchorElement | null;
+    const total = items.length;
+    const estado = { familia: '', necesidad: '', texto: '', tecleado: false };
+
+    function puntuar(li: HTMLElement, palabras: string[]): number {
+      const indice = ` ${li.dataset.indice ?? ''} `;
+      const nombre = ` ${li.dataset.nombre ?? ''} `;
+      let puntos = 0;
+      for (const p of palabras) {
+        if (!indice.includes(p)) return -1; // todas las palabras deben aparecer
+        puntos += nombre.includes(` ${p}`) ? 3 : indice.includes(` ${p}`) ? 2 : 1;
+      }
+      return puntos;
+    }
+
+    function aplicar(actualizarDireccion = true) {
+      const palabras = normalizar(estado.texto).split(' ').filter((p) => p.length > 0);
+      const resultado: Array<[HTMLElement, number]> = [];
+      for (const li of ordenOriginal) {
+        const okFamilia = !estado.familia || li.dataset.familia === estado.familia;
+        const okNecesidad = !estado.necesidad || (li.dataset.necesidades ?? '').split(' ').includes(estado.necesidad);
+        const puntos = palabras.length ? puntuar(li, palabras) : 0;
+        const mostrar = okFamilia && okNecesidad && puntos >= 0;
+        li.hidden = !mostrar;
+        if (mostrar) resultado.push([li, puntos]);
+      }
+      // Con búsqueda, lo más parecido primero; sin búsqueda, el orden del catálogo.
+      const orden = palabras.length ? resultado.slice().sort((a, b) => b[1] - a[1]).map(([li]) => li) : ordenOriginal;
+      lista!.append(...orden);
+      const visibles = resultado.length;
+      if (conteo) conteo.textContent = visibles === total ? `${total} productos` : `${visibles} de ${total} productos`;
+      if (vacio) vacio.hidden = visibles !== 0;
+      if (limpiar) limpiar.hidden = !(estado.familia || estado.necesidad || estado.texto);
+      if (waVacio) {
+        // Solo lo que el visitante tecleó en esta visita entra al mensaje; un texto que llegó en la
+        // dirección lo pudo redactar un tercero.
+        const pedido = estado.texto && estado.tecleado ? `Hola, busco «${estado.texto.slice(0, 80)}» y no lo encontré en el catálogo.` : 'Hola, busco un producto que no encontré en el catálogo.';
+        waVacio.href = `${waVacio.dataset.base}?text=${encodeURIComponent(pedido)}`;
+      }
+      if (actualizarDireccion) {
+        const params = new URLSearchParams();
+        if (estado.texto) params.set('q', estado.texto);
+        if (estado.necesidad) params.set('necesidad', estado.necesidad);
+        if (estado.familia) params.set('familia', estado.familia);
+        const consulta = params.toString();
+        history.replaceState(null, '', consulta ? `?${consulta}` : location.pathname);
+      }
+    }
+
+    const grupos = Array.from(document.querySelectorAll<HTMLElement>('[data-grupo]'));
+    function elegir(clave: 'familia' | 'necesidad', valor: string) {
+      const grupo = grupos.find((g) => g.dataset.grupo === clave);
+      const botones = Array.from(grupo?.querySelectorAll<HTMLButtonElement>('button') ?? []);
+      const existe = botones.some((b) => (b.dataset.valor ?? '') === valor);
+      const final = existe ? valor : '';
+      botones.forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.valor ?? '') === final)));
+      estado[clave] = final;
+    }
+    grupos.forEach((grupo) => {
+      const clave = grupo.dataset.grupo as 'familia' | 'necesidad';
+      grupo.querySelectorAll<HTMLButtonElement>('button').forEach((b) =>
+        b.addEventListener('click', () => {
+          elegir(clave, b.dataset.valor ?? '');
+          aplicar();
+        }),
+      );
+    });
+
+    let espera: number | undefined;
+    caja.addEventListener('input', () => {
+      window.clearTimeout(espera);
+      espera = window.setTimeout(() => {
+        estado.texto = caja.value.trim().slice(0, 80);
+        estado.tecleado = true;
+        aplicar();
+      }, 120);
+    });
+    document.getElementById('filtros')?.addEventListener('submit', (e) => e.preventDefault());
+
+    const reiniciar = () => {
+      caja.value = '';
+      estado.texto = '';
+      elegir('familia', '');
+      elegir('necesidad', '');
+      aplicar();
+      caja.focus();
+    };
+    limpiar?.addEventListener('click', reiniciar);
+    document.querySelectorAll('[data-limpiar]').forEach((b) => b.addEventListener('click', reiniciar));
+
+    // Llegada con filtros en la dirección (desde «¿Qué necesita proteger?», las guías o el asistente).
+    const pedida = new URLSearchParams(location.search);
+    estado.texto = (pedida.get('q') ?? '').slice(0, 80);
+    caja.value = estado.texto;
+    elegir('necesidad', pedida.get('necesidad') ?? '');
+    elegir('familia', pedida.get('familia') ?? '');
+    aplicar(false);
+
+    // Índice listo: la caja deja el estado «cargando».
+    caja.disabled = false;
+    caja.placeholder = caja.dataset.textoListo ?? '';
+  }
+</script>

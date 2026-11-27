@@ -1,0 +1,18 @@
+[
+  {
+    "id": "puebla",
+    "domicilio": "Calle 19 Sur 1105-1209, Barrio de Santiago, Puebla, Pue., C.P. 72410",
+    "horario": "Por confirmar",
+    "telefono": "246 466 5159",
+    "whatsapp": "246 232 8094",
+    "consultaMapa": "Calle 19 Sur 1105, Barrio de Santiago, Puebla, 72410"
+  },
+  {
+    "id": "tlaxcala",
+    "domicilio": "Priv. Vicente Guerrero 7, Santa María Acuitlapilco, Tlaxcala, C.P. 90110",
+    "horario": "Por confirmar",
+    "telefono": "246 466 5159",
+    "whatsapp": "246 232 8094",
+    "consultaMapa": "Privada Vicente Guerrero 7, Santa María Acuitlapilco, Tlaxcala, 90110"
+  }
+]

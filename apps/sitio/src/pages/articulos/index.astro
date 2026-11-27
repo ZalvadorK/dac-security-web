@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import Seccion from '../../components/Seccion.astro';
+import Migas from '../../components/Migas.astro';
+import BotonWhatsApp from '../../components/BotonWhatsApp.astro';
+import { veloArticulos } from '../../lib/contenido';
+
+/* PANT-09 · Artículos (RF-22). Estados: con datos · vacío (enlace a las guías y WhatsApp). */
+---
+
+<Base titulo="Artículos" descripcion="Consejos de seguridad electrónica y protección civil de DAC Security.">
+  <Seccion fondo="noche" espacio="md" claseInterna="flex flex-col gap-5">
+    <Migas ruta={[{ etiqueta: 'Inicio', href: '/' }, { etiqueta: 'Artículos' }]} />
+    <h1 class="titular-pagina m-0">Artículos</h1>
+    <p class="m-0 max-w-[760px] text-[clamp(17px,1.5vw,20px)] leading-relaxed text-hielo-2">Consejos de seguridad y protección civil.</p>
+  </Seccion>
+  <Seccion espacio="lg" claseInterna="flex flex-col gap-6">
+    {
+      veloArticulos.length === 0 ? (
+        <div class="flex flex-col gap-4 border border-borde bg-papel p-8" role="status">
+          <h2 class="m-0 font-serif text-[26px] font-medium">Muy pronto publicaremos artículos</h2>
+          <p class="m-0 text-base leading-relaxed text-gris">Mientras tanto, consulte nuestras guías por tipo de inmueble.</p>
+          <div class="flex flex-wrap gap-3">
+            <a href="/guias" class="btn btn-solido">Ver guías</a>
+            <BotonWhatsApp evento="clic-whatsapp-articulos-vacio" mensaje="Hola, tengo una duda sobre seguridad." />
+          </div>
+        </div>
+      ) : (
+        <ul class="m-0 grid list-none grid-cols-[repeat(auto-fill,minmax(320px,1fr))] gap-5 p-0">
+          {veloArticulos.map((a) => (
+            <li class="flex">
+              <a href={`/articulos/${a.slug}`} class="flex w-full flex-col gap-3 border border-borde bg-papel p-6 text-tinta no-underline hover:border-azul">
+                <span class="font-serif text-[24px] leading-[1.2]">{a.titulo}</span>
+                <span class="text-[15px] leading-relaxed text-gris">{a.resumen}</span>
+                <span class="mt-auto text-[15px] font-semibold text-azul">Leer →</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </Seccion>
+</Base>
