@@ -1,0 +1,1 @@
+.chip{border:1px solid var(--color-trazo);min-height:44px;color:var(--color-tinta);font:inherit;cursor:pointer;white-space:nowrap;background:#fff;padding:0 16px;font-size:15px}.chip:hover{border-color:var(--color-azul)}.chip[aria-pressed=true]{background:var(--color-marino);border-color:var(--color-marino);color:#fff}#sin-resultados:not([hidden]){display:flex}

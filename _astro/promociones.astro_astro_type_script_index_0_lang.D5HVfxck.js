@@ -1,0 +1,1 @@
+var e=new Date().toLocaleDateString(`en-CA`,{timeZone:`America/Mexico_City`}),t=Array.from(document.querySelectorAll(`[data-termino]`)),n=0;for(let r of t){let t=(r.dataset.termino??``)<e;r.hidden=t,t||n++}var r=document.getElementById(`sin-promociones`);r&&t.length>0&&(r.hidden=n>0);
